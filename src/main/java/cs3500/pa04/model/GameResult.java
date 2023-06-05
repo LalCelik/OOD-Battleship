@@ -1,4 +1,4 @@
-package cs3500.pa03.model;
+package cs3500.pa04.model;
 
 /**
  * Representation of final game results in BattleSalvo.

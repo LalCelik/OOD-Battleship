@@ -1,9 +1,9 @@
-package cs3500.pa03.view;
+package cs3500.pa04.view;
 
-import cs3500.pa03.model.Coord;
-import cs3500.pa03.model.GameBoard;
-import cs3500.pa03.model.GameResult;
-import cs3500.pa03.model.ShipType;
+import cs3500.pa04.model.Coord;
+import cs3500.pa04.model.GameBoard;
+import cs3500.pa04.model.GameResult;
+import cs3500.pa04.model.ShipType;
 import java.util.ArrayList;
 import java.util.Scanner;
 

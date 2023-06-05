@@ -1,8 +1,8 @@
-package cs3500.pa03.view;
+package cs3500.pa04.view;
 
-import cs3500.pa03.model.Coord;
-import cs3500.pa03.model.GameBoard;
-import cs3500.pa03.model.GameResult;
+import cs3500.pa04.model.Coord;
+import cs3500.pa04.model.GameBoard;
+import cs3500.pa04.model.GameResult;
 import java.util.ArrayList;
 
 /**
