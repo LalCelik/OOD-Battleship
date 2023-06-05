@@ -1,0 +1,98 @@
+package cs3500.pa03.model;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+/**
+ * Test the UserData class.
+ */
+class UserDataTest {
+  private UserData userData;
+  private CompData compData;
+
+  /**
+   * Innit.
+   */
+  @BeforeEach
+  public void innit() {
+    compData = new CompData(new GameBoard(6, 6, new ArrayList<>()), new ArrayList<>());
+    ArrayList<Coord> coords1 = new ArrayList<>(Arrays.asList(new Coord(0, 0, true),
+        new Coord(0, 1, true),
+        new Coord(0, 2, true)));
+    Ship s = new Ship(ShipType.SUBMARINE, coords1);
+
+    ArrayList<Coord> coords2 = new ArrayList<>(Arrays.asList(new Coord(2, 1, true),
+        new Coord(3, 1, true),
+        new Coord(4, 1, true)));
+    Ship d = new Ship(ShipType.DESTROYER, coords2);
+
+    ArrayList<Coord> coords3 = new ArrayList<>(Arrays.asList(new Coord(7, 0, true),
+        new Coord(7, 1, true),
+        new Coord(7, 2, true),
+        new Coord(7, 3, true)));
+    Ship b = new Ship(ShipType.BATTLESHIP, coords3);
+
+    GameBoard board = new GameBoard(8, 8, new ArrayList<>(Arrays.asList(s, d, b)));
+    ArrayList<Coord> shots = new ArrayList<>();
+    userData = new UserData(board, shots);
+  }
+
+  /**
+   * Test getBoard method.
+   */
+  @Test
+  public void testGetBoard() {
+    assertNotNull(userData.getBoard());
+  }
+
+  /**
+   * Test numShots method.
+   */
+  @Test
+  public void testNumShots() {
+    assertEquals(3, userData.numShots(compData.getBoard()));
+    userData.getBoard().getShips().get(0).getCoords().get(0).hit();
+    userData.getBoard().getShips().get(0).getCoords().get(1).hit();
+    userData.getBoard().getShips().get(0).getCoords().get(2).hit();
+    assertEquals(2, userData.numShots(compData.getBoard()));
+  }
+
+  /**
+   * Test setShots method.
+   */
+  @Test
+  public void testSetShots() {
+    userData.setShots(new ArrayList<>(List.of(new Coord(0, 0, false),
+        new Coord(2, 3, false))));
+    assertEquals(2, userData.getShots().size());
+  }
+
+  /**
+   * Test getShots method.
+   */
+  @Test
+  public void testGetShots() {
+    assertEquals(0, userData.getShots().size());
+    userData.setShots(new ArrayList<>(List.of(new Coord(0, 0, false),
+        new Coord(2, 3, false))));
+    assertEquals(2, userData.getShots().size());
+  }
+
+
+  /**
+   * Test setShips method.
+   */
+  @Test
+  public void testSetShips() {
+    ArrayList<Ship> ships = new ArrayList<>(Arrays.asList(new Ship(ShipType.BATTLESHIP,
+        new ArrayList<>()), new Ship(ShipType.CARRIER, new ArrayList<>())));
+    userData.setShips(ships);
+    assertEquals(ships, userData.getBoard().getShips());
+  }
+}
