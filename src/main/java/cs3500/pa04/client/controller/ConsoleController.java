@@ -1,15 +1,16 @@
-package cs3500.pa04.controller;
+package cs3500.pa04.client.controller;
 
-import cs3500.pa04.model.AiData;
-import cs3500.pa04.model.AiPlayer;
-import cs3500.pa04.model.Coord;
-import cs3500.pa04.model.GameBoard;
-import cs3500.pa04.model.GameResult;
-import cs3500.pa04.model.Ship;
-import cs3500.pa04.model.ShipType;
-import cs3500.pa04.model.UserData;
-import cs3500.pa04.model.UserPlayer;
-import cs3500.pa04.view.ConsoleViewer;
+import cs3500.pa04.client.controller.BattleSalvoController;
+import cs3500.pa04.client.model.AiData;
+import cs3500.pa04.client.model.AiPlayer;
+import cs3500.pa04.client.model.Coord;
+import cs3500.pa04.client.model.GameBoard;
+import cs3500.pa04.client.model.GameResult;
+import cs3500.pa04.client.model.Ship;
+import cs3500.pa04.client.model.ShipType;
+import cs3500.pa04.client.model.UserData;
+import cs3500.pa04.client.model.UserPlayer;
+import cs3500.pa04.client.view.ConsoleViewer;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;

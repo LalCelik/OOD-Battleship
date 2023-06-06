@@ -1,4 +1,4 @@
-package cs3500.pa04.model;
+package cs3500.pa04.client.model;
 
 /**
  * Representation of a ship type in a game of BattleSalvo.
