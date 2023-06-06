@@ -1,4 +1,4 @@
-package cs3500.pa03.model;
+package cs3500.pa04.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
  * Test CompPlayer class.
  */
 class CompPlayerTest {
-  private CompPlayer compPlayer;
+  private AiPlayer compPlayer;
   private Map<ShipType, Integer> map;
 
   /**
@@ -28,7 +28,7 @@ class CompPlayerTest {
     ArrayList<Coord> shots = new ArrayList<>(List.of(new Coord(0, 0, false),
         new Coord(0, 1, false),
         new Coord(0, 2, false)));
-    compPlayer = new CompPlayer(new CompData(new GameBoard(8, 8, ships), shots), 8);
+    compPlayer = new AiPlayer(new AiData(new GameBoard(8, 8, ships), shots), 8);
     map = new HashMap<>();
     map.put(ShipType.BATTLESHIP, 2);
     map.put(ShipType.CARRIER, 2);

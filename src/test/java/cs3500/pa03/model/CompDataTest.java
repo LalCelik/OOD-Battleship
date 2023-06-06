@@ -1,4 +1,4 @@
-package cs3500.pa03.model;
+package cs3500.pa04.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
  * Test the CompData class.
  */
 class CompDataTest {
-  private CompData compData;
+  private AiData compData;
   private UserData userData;
 
   /**
@@ -40,7 +40,7 @@ class CompDataTest {
 
     GameBoard board = new GameBoard(8, 8, new ArrayList<>(Arrays.asList(s, d, b)));
     ArrayList<Coord> shots = new ArrayList<>();
-    compData = new CompData(board, shots, 8);
+    compData = new AiData(board, shots, 8);
   }
 
   /**
