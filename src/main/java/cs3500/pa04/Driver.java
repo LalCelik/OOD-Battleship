@@ -1,6 +1,6 @@
 package cs3500.pa04;
 
-import cs3500.pa04.controller.ConsoleController;
+import cs3500.pa04.client.controller.ConsoleController;
 import java.io.InputStreamReader;
 
 /**

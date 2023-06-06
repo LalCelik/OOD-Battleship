@@ -1,4 +1,4 @@
-package cs3500.pa04.model;
+package cs3500.pa04.client.model;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -8,40 +8,41 @@ import java.util.Map;
 import java.util.Random;
 
 /**
- * Representation of a player in BattleSalvo controlled by the user of the console.
+ * Representation of a player in BattleSalvo controlled artificially by the computer.
  */
-public class UserPlayer implements Player {
+public class AiPlayer implements Player {
+
   private final Random rand;
-  private final UserData data;
+  private final AiData data;
 
   /**
-   * Instantiates a new UserPlayer.
+   * Instantiates a new CompPlayer.
    *
    * @param data the data of the player.
-   * @param seed the randomness of the ship placement.
+   * @param seed the seed of randomness for the placement of ships on the player's game board.
    */
-  public UserPlayer(UserData data, int seed) {
+  public AiPlayer(AiData data, int seed) {
     this.data = data;
     this.rand = new Random(seed);
   }
 
   /**
-   * Instantiates a new UserPlayer.
+   * Instantiates a new CompPlayer.
    *
-   * @param data the data of the player.
+   * @param data the data
    */
-  public UserPlayer(UserData data) {
+  public AiPlayer(AiData data) {
     this.data = data;
     this.rand = new Random();
   }
 
   /**
-   * Instantiates a new UserPlayer given a Random.
+   * Instantiates a new CompData given a Random.
    *
    * @param data the data
    * @param rand the randomness of the placement of the ships on the player's game board
    */
-  public UserPlayer(UserData data, Random rand) {
+  public AiPlayer(AiData data, Random rand) {
     this.data = data;
     this.rand = rand;
   }
@@ -145,6 +146,7 @@ public class UserPlayer implements Player {
    *
    * @param result if the player has won, lost, or forced a draw
    * @param reason the reason for the game ending
+   *
    */
   @Override
   public void endGame(GameResult result, String reason) {

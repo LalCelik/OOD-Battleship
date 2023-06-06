@@ -1,12 +1,12 @@
-package cs3500.pa04.view;
+package cs3500.pa04.client.controller.view;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import cs3500.pa04.model.Coord;
-import cs3500.pa04.model.GameBoard;
-import cs3500.pa04.model.GameResult;
-import cs3500.pa04.model.Ship;
-import cs3500.pa04.model.ShipType;
+import cs3500.pa04.client.controller.model.Coord;
+import cs3500.pa04.client.controller.model.GameBoard;
+import cs3500.pa04.client.controller.model.GameResult;
+import cs3500.pa04.client.controller.model.Ship;
+import cs3500.pa04.client.controller.model.ShipType;
 import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.Arrays;
