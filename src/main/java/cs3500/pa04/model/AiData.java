@@ -6,7 +6,7 @@ import java.util.Random;
 /**
  * Representation of a player controlled artificially by the computer.
  */
-public class CompData extends PlayerData {
+public class AiData extends PlayerData {
   private final Random rand;
 
   /**
@@ -15,7 +15,7 @@ public class CompData extends PlayerData {
    * @param board the player's board
    * @param shots the shots taken by the player
    */
-  public CompData(GameBoard board, ArrayList<Coord> shots) {
+  public AiData(GameBoard board, ArrayList<Coord> shots) {
     super(board, shots);
     this.rand = new Random();
   }
@@ -27,7 +27,7 @@ public class CompData extends PlayerData {
    * @param shots the shots taken by the player
    * @param seed  the seed to determine randomness of the shots taken by the player.
    */
-  public CompData(GameBoard board, ArrayList<Coord> shots, int seed) {
+  public AiData(GameBoard board, ArrayList<Coord> shots, int seed) {
     super(board, shots);
     this.rand = new Random(seed);
   }
@@ -39,7 +39,7 @@ public class CompData extends PlayerData {
    * @param shots the shots taken by the player
    * @param rand  determines the randomness of the shots taken by the player.
    */
-  public CompData(GameBoard board, ArrayList<Coord> shots, Random rand) {
+  public AiData(GameBoard board, ArrayList<Coord> shots, Random rand) {
     super(board, shots);
     this.rand = rand;
   }

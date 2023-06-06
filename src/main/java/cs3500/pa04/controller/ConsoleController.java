@@ -1,7 +1,7 @@
 package cs3500.pa04.controller;
 
-import cs3500.pa04.model.CompData;
-import cs3500.pa04.model.CompPlayer;
+import cs3500.pa04.model.AiData;
+import cs3500.pa04.model.AiPlayer;
 import cs3500.pa04.model.Coord;
 import cs3500.pa04.model.GameBoard;
 import cs3500.pa04.model.GameResult;
@@ -26,8 +26,8 @@ public class ConsoleController implements BattleSalvoController {
   private UserPlayer userPlayer;
   private UserData userData;
   private ArrayList<Integer> fleet;
-  private CompPlayer compPlayer;
-  private CompData compData;
+  private AiPlayer compPlayer;
+  private AiData compData;
   private int height;
   private int width;
 
@@ -144,8 +144,8 @@ public class ConsoleController implements BattleSalvoController {
     compSpecs.put(ShipType.SUBMARINE, this.fleet.get(3));
 
     GameBoard compBoard = new GameBoard(this.height, this.width, compShips);
-    this.compData = new CompData(compBoard, new ArrayList<>(), rand);
-    this.compPlayer = new CompPlayer(this.compData, rand);
+    this.compData = new AiData(compBoard, new ArrayList<>(), rand);
+    this.compPlayer = new AiPlayer(this.compData, rand);
     this.compData.setShips(this.compPlayer.setup(this.height, this.width, compSpecs));
   }
 
