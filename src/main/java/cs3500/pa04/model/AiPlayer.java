@@ -10,10 +10,10 @@ import java.util.Random;
 /**
  * Representation of a player in BattleSalvo controlled artificially by the computer.
  */
-public class CompPlayer implements Player {
+public class AiPlayer implements Player {
 
   private final Random rand;
-  private final CompData data;
+  private final AiData data;
 
   /**
    * Instantiates a new CompPlayer.
@@ -21,7 +21,7 @@ public class CompPlayer implements Player {
    * @param data the data of the player.
    * @param seed the seed of randomness for the placement of ships on the player's game board.
    */
-  public CompPlayer(CompData data, int seed) {
+  public AiPlayer(AiData data, int seed) {
     this.data = data;
     this.rand = new Random(seed);
   }
@@ -31,7 +31,7 @@ public class CompPlayer implements Player {
    *
    * @param data the data
    */
-  public CompPlayer(CompData data) {
+  public AiPlayer(AiData data) {
     this.data = data;
     this.rand = new Random();
   }
@@ -42,7 +42,7 @@ public class CompPlayer implements Player {
    * @param data the data
    * @param rand the randomness of the placement of the ships on the player's game board
    */
-  public CompPlayer(CompData data, Random rand) {
+  public AiPlayer(AiData data, Random rand) {
     this.data = data;
     this.rand = rand;
   }
