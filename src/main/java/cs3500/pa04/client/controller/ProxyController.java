@@ -1,5 +1,7 @@
 package cs3500.pa04.client.controller;
 
+import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import cs3500.pa04.client.model.AiPlayer;
@@ -52,6 +54,16 @@ public class ProxyController implements BattleSalvoController {
    */
   @Override
   public void play() {
+    try {
+      JsonParser parser = this.mapper.getFactory().createParser(this.in);
+
+      while (!this.server.isClosed()) {
+        MessageJson message = parser.readValueAs(MessageJson.class);
+        delegateMessage(message);
+      }
+    } catch (IOException e) {
+      throw new RuntimeException(e);
+    }
   }
 
   /**
@@ -59,7 +71,24 @@ public class ProxyController implements BattleSalvoController {
    * the corresponding method with the message arguments
    */
   private void delegateMessage(MessageJson message) {
+    String name = message.messageName();
+    JsonNode arguments = message.arguments();
 
+    if (name.equals("join")) {
+      this.handleJoin(arguments);
+    } else if (name.equals("setup")) {
+      this.handleSetup(arguments);
+    } else if (name.equals("take-shots")) {
+      this.handleTakeShots(arguments);
+    } else if (name.equals("report-damage")) {
+      this.handleReportDamage(arguments);
+    } else if (name.equals("successful-hits")) {
+      this.handleSuccess(arguments);
+    } else if (name.equals("end-game")) {
+      this.handleEndGame(arguments);
+    } else {
+      throw new IllegalStateException("Invalid message name");
+    }
   }
 
   /**
@@ -106,7 +135,7 @@ public class ProxyController implements BattleSalvoController {
    * Parses the given arguments as an Endgame message and returns the
    * player's EndGame response.
    */
-  private EndGameJson handleEndgame(JsonNode arguments) {
+  private EndGameJson handleEndGame(JsonNode arguments) {
 
   }
 }
