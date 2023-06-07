@@ -54,7 +54,7 @@ public class AiData extends PlayerData {
     ArrayList<Coord> coords = new ArrayList<>();
     for (int i = 0; i < this.getBoard().activeShips(); i++) {
       Coord c = new Coord(rand.nextInt(this.getBoard().getGameBoard()[0].length),
-          rand.nextInt(this.getBoard().getGameBoard().length), false);
+          rand.nextInt(this.getBoard().getGameBoard().length));
       coords.add(c);
     }
     return coords;

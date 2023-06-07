@@ -21,9 +21,9 @@ class ShipTest {
    */
   @BeforeEach
   public void innit() {
-    Coord c1 = new Coord(2, 2, true);
-    Coord c2 = new Coord(2, 3, true);
-    Coord c3 = new Coord(2, 4, true);
+    Coord c1 = new Coord(2, 2);
+    Coord c2 = new Coord(2, 3);
+    Coord c3 = new Coord(2, 4);
     ArrayList<Coord> coordList = new ArrayList<>(Arrays.asList(c1, c2, c3));
     this.ship = new Ship(ShipType.DESTROYER, coordList);
   }
@@ -33,9 +33,9 @@ class ShipTest {
    */
   @Test
   public void testHit() {
-    this.ship.hit(new Coord(2, 2, false));
-    this.ship.hit(new Coord(2, 3, false));
-    this.ship.hit(new Coord(2, 4, false));
+    this.ship.hit(new Coord(2, 2));
+    this.ship.hit(new Coord(2, 3));
+    this.ship.hit(new Coord(2, 4));
     assertTrue(this.ship.isDown());
   }
 

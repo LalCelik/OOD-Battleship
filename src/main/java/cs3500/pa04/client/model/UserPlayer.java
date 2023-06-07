@@ -86,7 +86,7 @@ public class UserPlayer implements Player {
 
     for (int i = 0; i < ships.size(); i++) {
       for (int j = 0; j < ships.get(i).getType().getLength(); j++) {
-        ships.get(i).getCoords().add(new Coord(i, j, true));
+        ships.get(i).getCoords().add(new Coord(i, j));
       }
     }
     return ships;

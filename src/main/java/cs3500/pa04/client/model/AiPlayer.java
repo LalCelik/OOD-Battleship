@@ -87,7 +87,9 @@ public class AiPlayer implements Player {
 
     for (int i = 0; i < ships.size(); i++) {
       for (int j = 0; j < ships.get(i).getType().getLength(); j++) {
-        ships.get(i).getCoords().add(new Coord(i, j, true));
+        Coord c = new Coord(i, j);
+        c.setContainsShip();
+        ships.get(i).getCoords().add(c);
       }
     }
     return ships;
