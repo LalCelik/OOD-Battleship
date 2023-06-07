@@ -1,0 +1,12 @@
+package cs3500.pa04.json.Message;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.JsonNode;
+
+/**
+ * Representation of a Json message
+ */
+public record MessageJson (
+    @JsonProperty("name") String messageName,
+    @JsonProperty("arguments") JsonNode arguments) {
+}
