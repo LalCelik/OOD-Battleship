@@ -11,4 +11,6 @@ public record MessageJson (
     //changes to method-name from name
     @JsonProperty("method-name") String messageName,
     @JsonProperty("arguments") JsonNode arguments) {
+
+  public String toString() { return JsonUtils.serializeRecord(this).toString();}
 }
