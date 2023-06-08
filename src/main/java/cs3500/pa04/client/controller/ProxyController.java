@@ -3,18 +3,31 @@ package cs3500.pa04.client.controller;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import cs3500.pa04.client.model.AiData;
 import cs3500.pa04.client.model.AiPlayer;
+import cs3500.pa04.client.model.GameBoard;
+import cs3500.pa04.client.model.GameType;
+import cs3500.pa04.client.model.Ship;
+import cs3500.pa04.client.model.ShipAdapter;
+import cs3500.pa04.client.model.ShipType;
 import cs3500.pa04.json.Message.EndGameJson;
 import cs3500.pa04.json.Message.JoinJson;
+import cs3500.pa04.json.Message.JsonUtils;
 import cs3500.pa04.json.Message.MessageJson;
 import cs3500.pa04.json.Message.ReportDamageJson;
 import cs3500.pa04.json.Message.SetupJson;
 import cs3500.pa04.json.Message.SuccessfulHitsJson;
 import cs3500.pa04.json.Message.TakeShotsJson;
+import cs3500.pa04.json.Objects.FleetJson;
+import cs3500.pa04.json.Objects.ShipJson;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.net.Socket;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 
 /**
@@ -24,16 +37,16 @@ public class ProxyController implements BattleSalvoController {
   private final Socket server;
   private final InputStream in;
   private final OutputStreamWriter out;
-  private final AiPlayer player;
+  private AiPlayer player;
+  private AiData data;
   private final ObjectMapper mapper = new ObjectMapper();
 
   /**
    * Instantiates a new Proxy controller.
    *
    * @param server the server
-   * @param player the AI player
    */
-  public ProxyController(Socket server, AiPlayer player) {
+  public ProxyController(Socket server) {
     this.server = server;
     try {
       this.in = server.getInputStream();
@@ -45,7 +58,7 @@ public class ProxyController implements BattleSalvoController {
     } catch (IOException e) {
       throw new RuntimeException(e);
     }
-    this.player = player;
+    this.player = new AiPlayer();
   }
 
   /**
@@ -98,8 +111,11 @@ public class ProxyController implements BattleSalvoController {
    * Determines the request the server has sent and delegates to
    * the corresponding method with the message arguments
    */
-  private JoinJson handleJoin(JsonNode arguments) {
-    return null;
+  private MessageJson handleJoin(JsonNode arguments) {
+    JoinJson joinJson = new JoinJson("LalCelik", GameType.SINGLE);
+    JsonNode jsonResponse = JsonUtils.serializeRecord(joinJson);
+    MessageJson clientResponse = new MessageJson("join", jsonResponse);
+    return clientResponse;
   }
 
   /**
@@ -107,7 +123,69 @@ public class ProxyController implements BattleSalvoController {
    * player's setup response.
    */
   private SetupJson handleSetup(JsonNode arguments) {
+
+    JsonNode widthJson = arguments.get("width");
+    int width = mapper.convertValue(widthJson, Integer.class);
+
+    JsonNode heightJson = arguments.get("height");
+    int height = mapper.convertValue(heightJson, Integer.class);
+
+    data = new AiData(new GameBoard(height, width, new ArrayList<>()), new ArrayList<>());
+    player = new AiPlayer(data);
+
+    JsonNode fleetJsonNode = arguments.get("fleet-spec");
+    Map<ShipType, Integer> mapOfFleet = makeFleetMap(fleetJsonNode);
+    List<Ship> listShips = player.setup(height, width, mapOfFleet);
+
+    //made a board we can reference (or set)
+    data.setShips(listShips);
+
+    FleetJson fleetJson = new FleetJson(shipArray(listShips));
+
     return null;
+  }
+
+  public ShipJson[] shipArray(List<Ship> listShips) {
+    ShipJson[] shipArray = new ShipJson[this.data.getBoard().getShips().size()];
+    for(int i = 0; i < shipArray.length; i++) {
+      Ship s = listShips.get(i);
+      ShipAdapter shipAdapter = new ShipAdapter(s);
+      ShipJson shipJson = shipAdapter.convertToShipJson();
+      shipArray[i] = shipJson;
+    }
+    return shipArray;
+  }
+
+
+  private Map<ShipType, Integer> makeMap(ArrayList<Integer> nums) {
+    Map<ShipType, Integer> map = new HashMap<>();
+    map.put(ShipType.CARRIER, nums.get(0));
+    map.put(ShipType.BATTLESHIP, nums.get(1));
+    map.put(ShipType.DESTROYER, nums.get(2));
+    map.put(ShipType.SUBMARINE, nums.get(3));
+    return map;
+  }
+
+  private Map<ShipType, Integer> makeFleetMap(JsonNode fleetJsonNode) {
+
+    ArrayList<Integer> fleetSizes = new ArrayList<>();
+    JsonNode carrierJsonNode = fleetJsonNode.get("CARRIER");
+    int carrierJson = mapper.convertValue(carrierJsonNode, Integer.class);
+    fleetSizes.add(carrierJson);
+
+    JsonNode battleShipJsonNode = fleetJsonNode.get("BATTLESHIP");
+    int battleShipJson = mapper.convertValue(battleShipJsonNode, Integer.class);
+    fleetSizes.add(battleShipJson);
+
+    JsonNode destroyerJsonNode = fleetJsonNode.get("DESTROYER");
+    int destroyerJson = mapper.convertValue(destroyerJsonNode, Integer.class);
+    fleetSizes.add(destroyerJson);
+
+    JsonNode submarineJsonNode = fleetJsonNode.get("SUBMARINE");
+    int submarineJson = mapper.convertValue(submarineJsonNode, Integer.class);
+    fleetSizes.add(submarineJson);
+
+    return makeMap(fleetSizes);
   }
 
   /**
