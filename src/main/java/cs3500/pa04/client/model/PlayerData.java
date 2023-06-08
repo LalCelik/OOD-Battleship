@@ -54,7 +54,7 @@ public abstract class PlayerData {
   /**
    * Gets shots taken by the player.
    *
-   * @return the shots
+   * @return the shots .
    */
   public ArrayList<Coord> getShots() {
     return this.shots;
