@@ -35,29 +35,38 @@ public class RandomBoardGen {
       initalCoord = board.getGameBoard()[randHeight2][randWidth2];
     }
 
-    if(canGoUp(initalCoord, board, shipType)) {
-      ArrayList<Coord> cord = goUpCoord(initalCoord, board, shipType);
-      coordsChecked.addAll(cord);
-      newShip = new Ship( shipType, cord);
-      //newShip.changeCoordTo(cord);
-
-    } else if(canGoRight(initalCoord, board, shipType)) {
+     if(canGoRight(initalCoord, board, shipType)) {
       // List<Coord> cord = goRightCoord(initalCoord, board, shipType);
       ArrayList<Coord> cord = goRightCoord(initalCoord, board, shipType);
       coordsChecked.addAll(cord);
       newShip = new Ship( shipType, cord);
       //newShip.changeCoordTo(cord);
 
-    } else if(canGoLeft(initalCoord, board, shipType)) {
-      ArrayList<Coord> cord = goLeftCoord(initalCoord, board, shipType);
-      coordsChecked.addAll(cord);
-      newShip = new Ship( shipType, cord);
-
-    } else if(canGoDown(initalCoord, board, shipType)) {
+     } else if(canGoDown(initalCoord, board, shipType)) {
       ArrayList<Coord> cord = goDownCoord(initalCoord, board, shipType);
       coordsChecked.addAll(cord);
       newShip = new Ship( shipType, cord);
     }
+/*
+
+    else if(canGoLeft(initalCoord, board, shipType)) {
+      ArrayList<Coord> cord = goLeftCoord(initalCoord, board, shipType);
+      coordsChecked.addAll(cord);
+      newShip = new Ship( shipType, cord);
+
+    }
+
+    if(canGoUp(initalCoord, board, shipType)) {
+      ArrayList<Coord> cord = goUpCoord(initalCoord, board, shipType);
+      coordsChecked.addAll(cord);
+      newShip = new Ship( shipType, cord);
+      //newShip.changeCoordTo(cord);
+
+    } else
+
+*/
+
+
     //coordsChecked.clear();
     return newShip;
   }
@@ -76,12 +85,21 @@ public class RandomBoardGen {
    * @param coord this coord
    *
    */
+
+  /*
   public boolean isFreeOneCoord(Coord coord, GameBoard board, ShipType shipType) {
     return !coord.getContainsShip()
         && (canGoDown(coord, board, shipType)
         || canGoRight(coord, board, shipType)
         || canGoLeft(coord, board, shipType)
         || canGoUp(coord, board, shipType));
+  }
+  */
+
+  public boolean isFreeOneCoord(Coord coord, GameBoard board, ShipType shipType) {
+    return !coord.getContainsShip()
+        && (canGoDown(coord, board, shipType)
+        || canGoRight(coord, board, shipType));
   }
 
   /**
@@ -143,7 +161,7 @@ public class RandomBoardGen {
 
   public boolean canGoDown(Coord firstCoord, GameBoard board, ShipType shipType) {
     boolean canGo = true;
-    for (int i = 0; i < shipType.getLength(); i++) {
+    for (int i = 0; i < shipType.getLength() && canGo; i++) {
       if(firstCoord.getY() + i < board.getHeight()) {
         Coord thisCoord = board.getGameBoard()[firstCoord.getY() + i][firstCoord.getX()];
 
@@ -173,7 +191,8 @@ public class RandomBoardGen {
   //y x
   public boolean canGoRight(Coord firstCoord, GameBoard board, ShipType shipType) {
     boolean canGo = true;
-    for (int i = 0; i < shipType.getLength(); i++) {
+    for (int i = 0; i < shipType.getLength() && canGo; i++) {
+      //maybe add - 1
       if(firstCoord.getX() + i < board.getWidth()) {
         Coord thisCoord = board.getGameBoard()[firstCoord.getY()][firstCoord.getX() + i];
         if (thisCoord.getContainsShip()) {
