@@ -1,6 +1,5 @@
 package cs3500.pa04.client.controller;
 
-import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -15,7 +14,6 @@ import cs3500.pa04.json.Message.TakeShotsJson;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStreamWriter;
-import java.io.PrintStream;
 import java.net.Socket;
 
 
@@ -77,17 +75,17 @@ public class ProxyController implements BattleSalvoController {
 
     try {
       if (name.equals("join")) {
-          out.write(this.handleJoin(arguments).toString());
+        out.write(this.handleJoin(arguments).toString());
       } else if (name.equals("setup")) {
-        this.handleSetup(arguments);
+        out.write(this.handleSetup(arguments).toString());
       } else if (name.equals("take-shots")) {
-        this.handleTakeShots(arguments);
+        out.write(this.handleTakeShots(arguments).toString());
       } else if (name.equals("report-damage")) {
-        this.handleReportDamage(arguments);
+        out.write(this.handleReportDamage(arguments).toString());
       } else if (name.equals("successful-hits")) {
-        this.handleSuccess(arguments);
+        out.write(this.handleSuccess(arguments).toString());
       } else if (name.equals("end-game")) {
-        this.handleEndGame(arguments);
+        out.write(this.handleEndGame(arguments).toString());
       } else {
         throw new IllegalStateException("Invalid message name");
       }
