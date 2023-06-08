@@ -22,20 +22,20 @@ class UserDataTest {
   @BeforeEach
   public void innit() {
     compData = new AiData(new GameBoard(6, 6, new ArrayList<>()), new ArrayList<>());
-    ArrayList<Coord> coords1 = new ArrayList<>(Arrays.asList(new Coord(0, 0, true),
-        new Coord(0, 1, true),
-        new Coord(0, 2, true)));
+    ArrayList<Coord> coords1 = new ArrayList<>(Arrays.asList(new Coord(0, 0),
+        new Coord(0, 1),
+        new Coord(0, 2)));
     Ship s = new Ship(ShipType.SUBMARINE, coords1);
 
-    ArrayList<Coord> coords2 = new ArrayList<>(Arrays.asList(new Coord(2, 1, true),
-        new Coord(3, 1, true),
-        new Coord(4, 1, true)));
+    ArrayList<Coord> coords2 = new ArrayList<>(Arrays.asList(new Coord(2, 1),
+        new Coord(3, 1),
+        new Coord(4, 1)));
     Ship d = new Ship(ShipType.DESTROYER, coords2);
 
-    ArrayList<Coord> coords3 = new ArrayList<>(Arrays.asList(new Coord(7, 0, true),
-        new Coord(7, 1, true),
-        new Coord(7, 2, true),
-        new Coord(7, 3, true)));
+    ArrayList<Coord> coords3 = new ArrayList<>(Arrays.asList(new Coord(7, 0),
+        new Coord(7, 1),
+        new Coord(7, 2),
+        new Coord(7, 3)));
     Ship b = new Ship(ShipType.BATTLESHIP, coords3);
 
     GameBoard board = new GameBoard(8, 8, new ArrayList<>(Arrays.asList(s, d, b)));
@@ -68,8 +68,8 @@ class UserDataTest {
    */
   @Test
   public void testSetShots() {
-    userData.setShots(new ArrayList<>(List.of(new Coord(0, 0, false),
-        new Coord(2, 3, false))));
+    userData.setShots(new ArrayList<>(List.of(new Coord(0, 0),
+        new Coord(2, 3))));
     assertEquals(2, userData.getShots().size());
   }
 
@@ -79,8 +79,8 @@ class UserDataTest {
   @Test
   public void testGetShots() {
     assertEquals(0, userData.getShots().size());
-    userData.setShots(new ArrayList<>(List.of(new Coord(0, 0, false),
-        new Coord(2, 3, false))));
+    userData.setShots(new ArrayList<>(List.of(new Coord(0, 0),
+        new Coord(2, 3))));
     assertEquals(2, userData.getShots().size());
   }
 

@@ -20,7 +20,7 @@ public class GameBoard {
     gameBoard = new Coord[height][width];
     for (int y = 0; y < gameBoard.length; y++) {
       for (int x = 0; x < gameBoard[y].length; x++) {
-        gameBoard[y][x] = new Coord(x, y, false);
+        gameBoard[y][x] = new Coord(x, y);
       }
     }
 
@@ -92,7 +92,7 @@ public class GameBoard {
       for (int j = 0; j < ship.getCoords().size(); j++) {
         int x = ship.getCoords().get(j).getX();
         int y = ship.getCoords().get(j).getY();
-        gameBoard[y][x].changeContainsShip();
+        gameBoard[y][x].setContainsShip();
       }
     }
     this.ships = ships;
@@ -111,5 +111,22 @@ public class GameBoard {
       }
     }
     return empty;
+  }
+
+  /**
+   Gets height*
+   @return height
+   */
+  public int getHeight() {
+
+    return gameBoard.length;
+  }
+  /**
+   Gets width*
+   @return width
+   */
+  public int getWidth() {
+
+    return gameBoard[0].length;
   }
 }

@@ -18,7 +18,7 @@ class CoordTest {
    */
   @BeforeEach
   public void innit() {
-    coord = new Coord(1, 2, false);
+    coord = new Coord(1, 2);
   }
 
   /**
@@ -67,7 +67,7 @@ class CoordTest {
    */
   @Test
   public void testChangeContainsShip() {
-    coord.changeContainsShip();
+    coord.setContainsShip();
     assertTrue(coord.getContainsShip());
   }
 }

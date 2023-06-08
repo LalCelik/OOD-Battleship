@@ -248,7 +248,7 @@ public class ConsoleViewer implements BattleSalvoViewer {
     for (int i = 0; i < numShots; i++) {
       int x = scan.nextInt();
       int y = scan.nextInt();
-      Coord coord = new Coord(x, y, false);
+      Coord coord = new Coord(x, y);
       coords.add(coord);
     }
     return coords;
