@@ -1,4 +1,4 @@
-package cs3500.pa04.model;
+package cs3500.pa04.client.model;
 
 /**
  * Representation of a coordinate on a board in a game of BattleSalvo.
@@ -14,13 +14,12 @@ public class Coord {
    *
    * @param x            the x
    * @param y            the y
-   * @param containsShip whether it contains a ship
    */
-  public Coord(int x, int y, boolean containsShip) {
+  public Coord(int x, int y) {
     this.xcoord = x;
     this.ycoord = y;
     this.isVisited = false;
-    this.containsShip = containsShip;
+    this.containsShip = false;
   }
 
   /**
@@ -69,7 +68,7 @@ public class Coord {
   /**
    * Changes this coordinate to contain a ship.
    */
-  public void changeContainsShip() {
+  public void setContainsShip() {
     this.containsShip = true;
   }
 }

@@ -1,12 +1,12 @@
-package cs3500.pa03.view;
+package cs3500.pa04.client.view;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import cs3500.pa03.model.Coord;
-import cs3500.pa03.model.GameBoard;
-import cs3500.pa03.model.GameResult;
-import cs3500.pa03.model.Ship;
-import cs3500.pa03.model.ShipType;
+import cs3500.pa04.client.model.Coord;
+import cs3500.pa04.client.model.GameBoard;
+import cs3500.pa04.client.model.GameResult;
+import cs3500.pa04.client.model.Ship;
+import cs3500.pa04.client.model.ShipType;
 import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -112,38 +112,38 @@ class ConsoleViewerTest {
     Readable in = new StringReader("");
     view = new ConsoleViewer(in);
 
-    ArrayList<Coord> coords1 = new ArrayList<>(Arrays.asList(new Coord(0, 0, true),
-        new Coord(0, 1, true),
-        new Coord(0, 2, true)));
+    ArrayList<Coord> coords1 = new ArrayList<>(Arrays.asList(new Coord(0, 0),
+        new Coord(0, 1),
+        new Coord(0, 2)));
     Ship s = new Ship(ShipType.SUBMARINE, coords1);
 
-    ArrayList<Coord> coords2 = new ArrayList<>(Arrays.asList(new Coord(2, 1, true),
-        new Coord(3, 1, true),
-        new Coord(4, 1, true)));
+    ArrayList<Coord> coords2 = new ArrayList<>(Arrays.asList(new Coord(2, 1),
+        new Coord(3, 1),
+        new Coord(4, 1)));
     Ship d = new Ship(ShipType.DESTROYER, coords2);
 
-    ArrayList<Coord> coords3 = new ArrayList<>(Arrays.asList(new Coord(7, 0, true),
-        new Coord(7, 1, true),
-        new Coord(7, 2, true),
-        new Coord(7, 3, true)));
+    ArrayList<Coord> coords3 = new ArrayList<>(Arrays.asList(new Coord(7, 0),
+        new Coord(7, 1),
+        new Coord(7, 2),
+        new Coord(7, 3)));
     Ship b = new Ship(ShipType.BATTLESHIP, coords3);
 
     GameBoard b1 = new GameBoard(8, 8, new ArrayList<>(Arrays.asList(s, d, b)));
 
-    ArrayList<Coord> coords4 = new ArrayList<>(Arrays.asList(new Coord(0, 0, true),
-        new Coord(0, 1, true),
-        new Coord(0, 2, true)));
+    ArrayList<Coord> coords4 = new ArrayList<>(Arrays.asList(new Coord(0, 0),
+        new Coord(0, 1),
+        new Coord(0, 2)));
     Ship s4 = new Ship(ShipType.SUBMARINE, coords4);
 
-    ArrayList<Coord> coords5 = new ArrayList<>(Arrays.asList(new Coord(2, 1, true),
-        new Coord(3, 1, true),
-        new Coord(4, 1, true)));
+    ArrayList<Coord> coords5 = new ArrayList<>(Arrays.asList(new Coord(2, 1),
+        new Coord(3, 1),
+        new Coord(4, 1)));
     Ship d5 = new Ship(ShipType.DESTROYER, coords5);
 
-    ArrayList<Coord> coords6 = new ArrayList<>(Arrays.asList(new Coord(7, 0, true),
-        new Coord(7, 1, true),
-        new Coord(7, 2, true),
-        new Coord(7, 3, true)));
+    ArrayList<Coord> coords6 = new ArrayList<>(Arrays.asList(new Coord(7, 0),
+        new Coord(7, 1),
+        new Coord(7, 2),
+        new Coord(7, 3)));
     Ship b6 = new Ship(ShipType.BATTLESHIP, coords6);
 
     GameBoard b2 = new GameBoard(8, 8, new ArrayList<>(Arrays.asList(s4, d5, b6)));

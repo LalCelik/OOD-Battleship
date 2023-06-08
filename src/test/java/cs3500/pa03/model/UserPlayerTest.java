@@ -1,4 +1,4 @@
-package cs3500.pa03.model;
+package cs3500.pa04.client.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -24,11 +24,11 @@ class UserPlayerTest {
   @BeforeEach
   public void innit() {
     List<Ship> ships = new ArrayList<>(List.of(new Ship(ShipType.SUBMARINE, new ArrayList<>(
-        Arrays.asList(new Coord(0, 0, true),
-            new Coord(1, 0, true), new Coord(2, 0, true))))));
-    shots = new ArrayList<>(List.of(new Coord(0, 0, false),
-                                    new Coord(0, 1, false),
-                                    new Coord(0, 2, false)));
+        Arrays.asList(new Coord(0, 0),
+            new Coord(1, 0), new Coord(2, 0))))));
+    shots = new ArrayList<>(List.of(new Coord(0, 0),
+                                    new Coord(0, 1),
+                                    new Coord(0, 2)));
     userplayer = new UserPlayer(new UserData(new GameBoard(8, 8, ships), shots), 8);
     map = new HashMap<>();
     map.put(ShipType.BATTLESHIP, 2);
@@ -62,8 +62,8 @@ class UserPlayerTest {
   @Test
   public void testReportDamage() {
     assertEquals(0,
-        userplayer.reportDamage(new ArrayList<>(List.of(new Coord(2, 0, false),
-            new Coord(4, 4, false),
-            new Coord(2, 6, false)))).size());
+        userplayer.reportDamage(new ArrayList<>(List.of(new Coord(2, 0),
+            new Coord(4, 4),
+            new Coord(2, 6)))).size());
   }
 }

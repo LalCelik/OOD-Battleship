@@ -1,4 +1,4 @@
-package cs3500.pa04.model;
+package cs3500.pa04.client.model;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -10,10 +10,11 @@ import java.util.Random;
 /**
  * Representation of a player in BattleSalvo controlled artificially by the computer.
  */
-public class CompPlayer implements Player {
+public class AiPlayer implements Player {
 
   private final Random rand;
-  private final CompData data;
+  private final AiData data;
+  private RandomBoardGen randBoard;
 
   /**
    * Instantiates a new CompPlayer.
@@ -21,7 +22,7 @@ public class CompPlayer implements Player {
    * @param data the data of the player.
    * @param seed the seed of randomness for the placement of ships on the player's game board.
    */
-  public CompPlayer(CompData data, int seed) {
+  public AiPlayer(AiData data, int seed) {
     this.data = data;
     this.rand = new Random(seed);
   }
@@ -31,7 +32,7 @@ public class CompPlayer implements Player {
    *
    * @param data the data
    */
-  public CompPlayer(CompData data) {
+  public AiPlayer(AiData data) {
     this.data = data;
     this.rand = new Random();
   }
@@ -42,7 +43,7 @@ public class CompPlayer implements Player {
    * @param data the data
    * @param rand the randomness of the placement of the ships on the player's game board
    */
-  public CompPlayer(CompData data, Random rand) {
+  public AiPlayer(AiData data, Random rand) {
     this.data = data;
     this.rand = rand;
   }
@@ -69,28 +70,7 @@ public class CompPlayer implements Player {
    */
   @Override
   public List<Ship> setup(int height, int width, Map<ShipType, Integer> specifications) {
-    List<Ship> ships = new ArrayList<>();
-    for (int j = 0; j < specifications.get(ShipType.BATTLESHIP); j++) {
-      ships.add(new Ship(ShipType.BATTLESHIP, new ArrayList<Coord>()));
-    }
-    for (int j = 0; j < specifications.get(ShipType.CARRIER); j++) {
-      ships.add(new Ship(ShipType.CARRIER, new ArrayList<Coord>()));
-    }
-    for (int j = 0; j < specifications.get(ShipType.SUBMARINE); j++) {
-      ships.add(new Ship(ShipType.SUBMARINE, new ArrayList<Coord>()));
-    }
-    for (int j = 0; j < specifications.get(ShipType.DESTROYER); j++) {
-      ships.add(new Ship(ShipType.DESTROYER, new ArrayList<Coord>()));
-    }
-    ships.sort(Comparator.comparingInt((Ship ship) -> ship.getType().getLength()));
-    Collections.shuffle(ships, rand);
-
-    for (int i = 0; i < ships.size(); i++) {
-      for (int j = 0; j < ships.get(i).getType().getLength(); j++) {
-        ships.get(i).getCoords().add(new Coord(i, j, true));
-      }
-    }
-    return ships;
+    return randBoard.lalSetup(height, width, specifications);
   }
 
   /**

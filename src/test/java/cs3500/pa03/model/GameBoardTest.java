@@ -1,4 +1,4 @@
-package cs3500.pa03.model;
+package cs3500.pa04.client.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -23,20 +23,20 @@ class GameBoardTest {
    */
   @BeforeEach
   public void innit() {
-    ArrayList<Coord> coords1 = new ArrayList<>(Arrays.asList(new Coord(0, 0, true),
-                                       new Coord(0, 1, true),
-                                       new Coord(0, 2, true)));
+    ArrayList<Coord> coords1 = new ArrayList<>(Arrays.asList(new Coord(0, 0),
+                                       new Coord(0, 1),
+                                       new Coord(0, 2)));
     Ship s = new Ship(ShipType.SUBMARINE, coords1);
 
-    ArrayList<Coord> coords2 = new ArrayList<>(Arrays.asList(new Coord(2, 1, true),
-        new Coord(3, 1, true),
-        new Coord(4, 1, true)));
+    ArrayList<Coord> coords2 = new ArrayList<>(Arrays.asList(new Coord(2, 1),
+        new Coord(3, 1),
+        new Coord(4, 1)));
     Ship d = new Ship(ShipType.DESTROYER, coords2);
 
-    ArrayList<Coord> coords3 = new ArrayList<>(Arrays.asList(new Coord(7, 0, true),
-        new Coord(7, 1, true),
-        new Coord(7, 2, true),
-        new Coord(7, 3, true)));
+    ArrayList<Coord> coords3 = new ArrayList<>(Arrays.asList(new Coord(7, 0),
+        new Coord(7, 1),
+        new Coord(7, 2),
+        new Coord(7, 3)));
     Ship b = new Ship(ShipType.BATTLESHIP, coords3);
 
     board = new GameBoard(8, 8, new ArrayList<>(Arrays.asList(s, d, b)));
@@ -47,10 +47,10 @@ class GameBoardTest {
    */
   @Test
   public void testUpdateBoard() {
-    ArrayList<Coord> hits = new ArrayList<>(Arrays.asList(new Coord(7, 0, true),
-        new Coord(7, 1, true),
-        new Coord(7, 2, true),
-        new Coord(7, 3, true)));
+    ArrayList<Coord> hits = new ArrayList<>(Arrays.asList(new Coord(7, 0),
+        new Coord(7, 1),
+        new Coord(7, 2),
+        new Coord(7, 3)));
     board.updateBoard(hits);
     assertTrue(board.getGameBoard()[0][7].getVisited());
   }
@@ -77,9 +77,9 @@ class GameBoardTest {
   @Test
   public void testActiveShips() {
     assertEquals(3, this.board.activeShips());
-    this.board.getShips().get(0).hit(new Coord(0, 0, true));
-    this.board.getShips().get(0).hit(new Coord(0, 1, true));
-    this.board.getShips().get(0).hit(new Coord(0, 2, true));
+    this.board.getShips().get(0).hit(new Coord(0, 0));
+    this.board.getShips().get(0).hit(new Coord(0, 1));
+    this.board.getShips().get(0).hit(new Coord(0, 2));
     assertEquals(2, this.board.activeShips());
   }
 
@@ -89,11 +89,11 @@ class GameBoardTest {
   @Test
   public void testSetShips() {
     Ship s1 = new Ship(ShipType.BATTLESHIP,
-        new ArrayList<>(Arrays.asList(new Coord(0, 0, true),
-            new Coord(0, 1, true))));
+        new ArrayList<>(Arrays.asList(new Coord(0, 0),
+            new Coord(0, 1))));
     Ship s2 = new Ship(ShipType.CARRIER,
-        new ArrayList<>(Arrays.asList(new Coord(0, 0, true),
-            new Coord(0, 1, true))));
+        new ArrayList<>(Arrays.asList(new Coord(0, 0),
+            new Coord(0, 1))));
 
     board.setShips(new ArrayList<>(Arrays.asList(s1, s2)));
     assertEquals(s2, board.getShips().get(1));

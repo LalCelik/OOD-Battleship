@@ -1,4 +1,4 @@
-package cs3500.pa03.model;
+package cs3500.pa04.client.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
  * Test CompPlayer class.
  */
 class CompPlayerTest {
-  private CompPlayer compPlayer;
+  private AiPlayer compPlayer;
   private Map<ShipType, Integer> map;
 
   /**
@@ -22,13 +22,17 @@ class CompPlayerTest {
    */
   @BeforeEach
   public void innit() {
+    Coord c1 = new Coord(1, 0);
+    c1.setContainsShip();
     List<Ship> ships = new ArrayList<>(List.of(new Ship(ShipType.SUBMARINE, new ArrayList<>(
-        Arrays.asList(new Coord(0, 0, true),
-            new Coord(1, 0, true), new Coord(2, 0, true))))));
-    ArrayList<Coord> shots = new ArrayList<>(List.of(new Coord(0, 0, false),
-        new Coord(0, 1, false),
-        new Coord(0, 2, false)));
-    compPlayer = new CompPlayer(new CompData(new GameBoard(8, 8, ships), shots), 8);
+        Arrays.asList(new Coord(0, 0),
+            new Coord(1, 0), new Coord(2, 0))))));
+    Coord c2 = new Coord(0, 0);
+    c2.setContainsShip();
+    ArrayList<Coord> shots = new ArrayList<>(List.of(c2,
+        new Coord(0, 1),
+        new Coord(0, 2)));
+    compPlayer = new AiPlayer(new AiData(new GameBoard(8, 8, ships), shots), 8);
     map = new HashMap<>();
     map.put(ShipType.BATTLESHIP, 2);
     map.put(ShipType.CARRIER, 2);
@@ -53,9 +57,9 @@ class CompPlayerTest {
   @Test
   public void testReportDamage() {
     assertEquals(0,
-        compPlayer.reportDamage(new ArrayList<>(List.of(new Coord(2, 0, false),
-            new Coord(4, 4, false),
-            new Coord(2, 6, false)))).size());
+        compPlayer.reportDamage(new ArrayList<>(List.of(new Coord(2, 0),
+            new Coord(4, 4),
+            new Coord(2, 6)))).size());
   }
 
 }

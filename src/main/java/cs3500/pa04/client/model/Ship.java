@@ -1,4 +1,4 @@
-package cs3500.pa04.model;
+package cs3500.pa04.client.model;
 
 import java.util.ArrayList;
 
@@ -18,6 +18,9 @@ public class Ship {
   public Ship(ShipType type, ArrayList<Coord> coordinates) {
     this.type = type;
     this.coordinates = coordinates;
+    for(Coord c : coordinates) {
+      c.setContainsShip();
+    }
   }
 
   /**

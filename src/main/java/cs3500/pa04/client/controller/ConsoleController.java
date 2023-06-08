@@ -1,15 +1,16 @@
-package cs3500.pa04.controller;
+package cs3500.pa04.client.controller;
 
-import cs3500.pa04.model.CompData;
-import cs3500.pa04.model.CompPlayer;
-import cs3500.pa04.model.Coord;
-import cs3500.pa04.model.GameBoard;
-import cs3500.pa04.model.GameResult;
-import cs3500.pa04.model.Ship;
-import cs3500.pa04.model.ShipType;
-import cs3500.pa04.model.UserData;
-import cs3500.pa04.model.UserPlayer;
-import cs3500.pa04.view.ConsoleViewer;
+import cs3500.pa04.client.controller.BattleSalvoController;
+import cs3500.pa04.client.model.AiData;
+import cs3500.pa04.client.model.AiPlayer;
+import cs3500.pa04.client.model.Coord;
+import cs3500.pa04.client.model.GameBoard;
+import cs3500.pa04.client.model.GameResult;
+import cs3500.pa04.client.model.Ship;
+import cs3500.pa04.client.model.ShipType;
+import cs3500.pa04.client.model.UserData;
+import cs3500.pa04.client.model.UserPlayer;
+import cs3500.pa04.client.view.ConsoleViewer;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -26,8 +27,8 @@ public class ConsoleController implements BattleSalvoController {
   private UserPlayer userPlayer;
   private UserData userData;
   private ArrayList<Integer> fleet;
-  private CompPlayer compPlayer;
-  private CompData compData;
+  private AiPlayer compPlayer;
+  private AiData compData;
   private int height;
   private int width;
 
@@ -144,8 +145,8 @@ public class ConsoleController implements BattleSalvoController {
     compSpecs.put(ShipType.SUBMARINE, this.fleet.get(3));
 
     GameBoard compBoard = new GameBoard(this.height, this.width, compShips);
-    this.compData = new CompData(compBoard, new ArrayList<>(), rand);
-    this.compPlayer = new CompPlayer(this.compData, rand);
+    this.compData = new AiData(compBoard, new ArrayList<>(), rand);
+    this.compPlayer = new AiPlayer(this.compData, rand);
     this.compData.setShips(this.compPlayer.setup(this.height, this.width, compSpecs));
   }
 

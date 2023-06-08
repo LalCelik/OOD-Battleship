@@ -1,9 +1,9 @@
-package cs3500.pa04.view;
+package cs3500.pa04.client.view;
 
-import cs3500.pa04.model.Coord;
-import cs3500.pa04.model.GameBoard;
-import cs3500.pa04.model.GameResult;
-import cs3500.pa04.model.ShipType;
+import cs3500.pa04.client.model.Coord;
+import cs3500.pa04.client.model.GameBoard;
+import cs3500.pa04.client.model.GameResult;
+import cs3500.pa04.client.model.ShipType;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -248,7 +248,7 @@ public class ConsoleViewer implements BattleSalvoViewer {
     for (int i = 0; i < numShots; i++) {
       int x = scan.nextInt();
       int y = scan.nextInt();
-      Coord coord = new Coord(x, y, false);
+      Coord coord = new Coord(x, y);
       coords.add(coord);
     }
     return coords;
