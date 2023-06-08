@@ -3,6 +3,7 @@ package cs3500.pa04.client.controller;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import cs3500.pa04.client.model.AiData;
 import cs3500.pa04.client.model.AiPlayer;
 import cs3500.pa04.client.model.Coord;
@@ -72,9 +73,15 @@ public class ProxyController implements BattleSalvoController {
     try {
       JsonParser parser = this.mapper.getFactory().createParser(this.in);
 
+      //this is wrong
+      //check is the server is sending a message
       while (!this.server.isClosed()) {
+//        System.out.println(parser.readValueAs(Object.class).toString());
         MessageJson message = parser.readValueAs(MessageJson.class);
-        delegateMessage(message);
+        String str = delegateMessage(message);
+        if(str.equals("end-game")) {
+          break;
+        }
       }
     } catch (IOException e) {
       throw new RuntimeException(e);
@@ -85,9 +92,15 @@ public class ProxyController implements BattleSalvoController {
    * Determines the request the server has sent and delegates to
    * the corresponding method with the message arguments
    */
-  private void delegateMessage(MessageJson message) {
+  private String delegateMessage(MessageJson message) {
     String name = message.messageName();
     JsonNode arguments = message.arguments();
+
+    System.out.println(name);
+    //doesn't grab arguments correctly
+
+    //JsonNode widthJson = arguments.get("width");
+    //String nameString = mapper.convertValue(widthJson, Integer.class);
 
     if (name.equals("join")) {
       this.handleJoin(arguments);
@@ -104,6 +117,7 @@ public class ProxyController implements BattleSalvoController {
     } else {
       throw new IllegalStateException("Invalid message name");
     }
+    return name;
   }
 
   /**
@@ -111,8 +125,10 @@ public class ProxyController implements BattleSalvoController {
    * the corresponding method with the message arguments
    */
   private void handleJoin(JsonNode arguments) {
+    //okay if this is hard coded
     JoinJson joinJson = new JoinJson("LalCelik", GameType.SINGLE);
     JsonNode jsonResponse = JsonUtils.serializeRecord(joinJson);
+
     MessageJson message = new MessageJson("join", jsonResponse);
     JsonNode jsonMessage = JsonUtils.serializeRecord(message);
     this.out.println(jsonMessage);
@@ -122,30 +138,43 @@ public class ProxyController implements BattleSalvoController {
    * Parses the given arguments as a Setup message and returns the
    * player's setup response.
    */
+  //ends game after setup
   private void handleSetup(JsonNode arguments) {
 
     JsonNode widthJson = arguments.get("width");
     int width = mapper.convertValue(widthJson, Integer.class);
+    System.out.println("width of json: " + width);
 
     JsonNode heightJson = arguments.get("height");
     int height = mapper.convertValue(heightJson, Integer.class);
+    System.out.println("height of json: " + height);
 
     data = new AiData(new GameBoard(height, width, new ArrayList<>()), new ArrayList<>());
     player = new AiPlayer(data);
 
     JsonNode fleetJsonNode = arguments.get("fleet-spec");
-    Map<ShipType, Integer> mapOfFleet = makeFleetMap(fleetJsonNode);
+    //changed to make fleet map 2
+    Map<ShipType, Integer> mapOfFleet = makeFleetMap2(fleetJsonNode);
+
     List<Ship> listShips = player.setup(height, width, mapOfFleet);
+    System.out.println("fleet spec given: " + fleetJsonNode);
 
     //made a board we can reference (or set)
     data.setShips(listShips);
 
     FleetJson fleetJson = new FleetJson(shipArray(listShips));
 
-    SetupJson setupJson = new SetupJson(fleetJson);
-    JsonNode jsonResponse = JsonUtils.serializeRecord(setupJson);
+    //SetupJson setupJson = new SetupJson(fleetJson);
+
+    JsonNode jsonResponse = JsonUtils.serializeRecord(fleetJson);
+
     MessageJson message = new MessageJson("setup", jsonResponse);
-    this.out.println(message);
+
+    //added
+    JsonNode finalMessage = JsonUtils.serializeRecord(message);
+    System.out.println(finalMessage);
+
+    this.out.println(finalMessage);
   }
 
 
@@ -166,25 +195,52 @@ public class ProxyController implements BattleSalvoController {
     return shipArray;
   }
 
-  /**
+
+  //remade the fleetmap thing in one method
+  private Map<ShipType, Integer> makeFleetMap2(JsonNode fleetJsonNode) {
+    Map<ShipType, Integer> map = new HashMap<>();
+
+    JsonNode carrierJsonNode = fleetJsonNode.get("CARRIER");
+    int carrierJson = mapper.convertValue(carrierJsonNode, Integer.class);
+    map.put(ShipType.CARRIER, carrierJson);
+
+    JsonNode battleShipJsonNode = fleetJsonNode.get("BATTLESHIP");
+    int battleShipJson = mapper.convertValue(battleShipJsonNode, Integer.class);
+    map.put(ShipType.BATTLESHIP, battleShipJson);
+
+    JsonNode destroyerJsonNode = fleetJsonNode.get("DESTROYER");
+    int destroyerJson = mapper.convertValue(destroyerJsonNode, Integer.class);
+    map.put(ShipType.DESTROYER, destroyerJson);
+
+    JsonNode submarineJsonNode = fleetJsonNode.get("SUBMARINE");
+    int submarineJson = mapper.convertValue(submarineJsonNode, Integer.class);
+    map.put(ShipType.SUBMARINE, submarineJson);
+
+    return map;
+  }
+
+
+/*
+  *//**
    * Given a list of ship amounts, returns a hashmap of their specifications
    *
    * @return a hashmap of fleet sizes
-   */
+   *//*
   private Map<ShipType, Integer> makeMap(ArrayList<Integer> nums) {
     Map<ShipType, Integer> map = new HashMap<>();
     map.put(ShipType.CARRIER, nums.get(0));
     map.put(ShipType.BATTLESHIP, nums.get(1));
+    //switched submarine and destroyer
     map.put(ShipType.DESTROYER, nums.get(2));
     map.put(ShipType.SUBMARINE, nums.get(3));
     return map;
   }
 
-  /**
+  *//**
    * Given a JsonNode holding a fleet of ships, returns a hashmap of the fleet
    *
    * @return a hashmap of fleet specifications
-   */
+   *//*
   private Map<ShipType, Integer> makeFleetMap(JsonNode fleetJsonNode) {
 
     ArrayList<Integer> fleetSizes = new ArrayList<>();
@@ -206,6 +262,8 @@ public class ProxyController implements BattleSalvoController {
 
     return makeMap(fleetSizes);
   }
+  */
+
 
   /**
    * Parses the given arguments as a TakeShots message and returns the
@@ -217,12 +275,20 @@ public class ProxyController implements BattleSalvoController {
     for (int i = 0; i < shots.size(); i++) {
       coords[i] = new CoordJson(shots.get(i).getX(), shots.get(i).getY());
     }
+    //
     CoordinatesJson coordList = new CoordinatesJson(coords);
 
-    TakeShotsJson takeShotsJson = new TakeShotsJson(coordList);
-    JsonNode jsonResponse = JsonUtils.serializeRecord(takeShotsJson);
+
+    //TakeShotsJson takeShotsJson = new TakeShotsJson(coordList);
+    //ut cordlist instead of takeShots
+    JsonNode jsonResponse = JsonUtils.serializeRecord(coordList);
+
     MessageJson message = new MessageJson("take-shots", jsonResponse);
-    this.out.println(message);
+
+    //added
+    JsonNode finalMessage = JsonUtils.serializeRecord(message);
+    System.out.println(finalMessage);
+    this.out.println(finalMessage);
   }
 
   /**
@@ -253,7 +319,10 @@ public class ProxyController implements BattleSalvoController {
     ReportDamageJson reportDamageJson = new ReportDamageJson(new CoordinatesJson(damageJs));
     JsonNode jsonResponse = JsonUtils.serializeRecord(reportDamageJson);
     MessageJson message = new MessageJson("report-damage", jsonResponse);
-    this.out.println(message);
+
+    //added
+    JsonNode finalMessage = JsonUtils.serializeRecord(message);
+    this.out.println(finalMessage);
   }
 
   /**
@@ -275,9 +344,22 @@ public class ProxyController implements BattleSalvoController {
    * TODO same question as above. How does the server know all of our ships are down? Is it still only based on the amount of shots we can make?
    */
   private void handleEndGame(JsonNode arguments) {
-    EndGameJson successfulHitsJson = new EndGameJson();
-    JsonNode jsonResponse = JsonUtils.serializeRecord(successfulHitsJson);
+    //EndGameJson successfulHitsJson = new EndGameJson();
+    JsonNode result = arguments.get("result");
+    JsonNode reason = arguments.get("reason");
+
+    System.out.println("result: " + result + " reason: " + reason);
+
+    JsonNode jsonResponse = JsonNodeFactory.instance.objectNode();
+
+    //EndGameJson successfulHitsJson = new EndGameJson();
+
+    System.out.println(jsonResponse + "response");
+
     MessageJson message = new MessageJson("end-game", jsonResponse);
-    this.out.println(message);
+    JsonNode finalMessage = JsonUtils.serializeRecord(message);
+
+    System.out.println(finalMessage);
+    this.out.println(finalMessage);
   }
 }

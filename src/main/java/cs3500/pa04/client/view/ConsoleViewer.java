@@ -3,8 +3,10 @@ package cs3500.pa04.client.view;
 import cs3500.pa04.client.model.Coord;
 import cs3500.pa04.client.model.GameBoard;
 import cs3500.pa04.client.model.GameResult;
+import cs3500.pa04.client.model.Ship;
 import cs3500.pa04.client.model.ShipType;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 /**

@@ -7,6 +7,8 @@ import com.fasterxml.jackson.databind.JsonNode;
  * Representation of a Json message
  */
 public record MessageJson (
-    @JsonProperty("name") String messageName,
+
+    //changes to method-name from name
+    @JsonProperty("method-name") String messageName,
     @JsonProperty("arguments") JsonNode arguments) {
 }
