@@ -58,7 +58,7 @@ public class ProxyController implements BattleSalvoController {
     } catch (IOException e) {
       throw new RuntimeException(e);
     }
-    this.player = new AiPlayer();
+    this.player = new AiPlayer(this.data);
   }
 
   /**
