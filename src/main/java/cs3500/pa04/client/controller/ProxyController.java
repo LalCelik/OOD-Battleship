@@ -298,25 +298,41 @@ public class ProxyController implements BattleSalvoController {
   private void handleReportDamage(JsonNode arguments) {
     JsonNode coordinates = arguments.get("coordinates");
     CoordJson[] coordList = mapper.convertValue(coordinates, CoordJson[].class);
+
     List<CoordJson> newCoordJsList = Arrays.stream(coordList).toList();
     List<Coord> shots = new ArrayList<>();
+    /*
     for (CoordJson coordJson : newCoordJsList) { // converts to Coord
       Coord c = new Coord(coordJson.xcoord(), coordJson.ycoord());
       shots.add(c);
     }
+    */
+
+    for(int i = 0; i < coordList.length; i++) {
+      CoordJson coordJson = coordList[i];
+      Coord c = new Coord(coordJson.xcoord(), coordJson.ycoord());
+      shots.add(c);
+    }
+
+    /*// updates AI game board with the shots
+    this.data.getBoard().updateBoard(shots);*/
+
+    // filters successful hits
+    List<Coord> damage = this.player.reportDamage(shots);
 
     // updates AI game board with the shots
     this.data.getBoard().updateBoard(shots);
 
-    // filters successful hits
-    List<Coord> damage = this.player.reportDamage(shots);
     CoordJson[] damageJs = new CoordJson[damage.size()];
+    //CoordinatesJson damageJs = new CoordinatesJson(new CoordJson[damage.size()]);
     for (int i = 0; i < damage.size(); i++) { // converts to CoordJson
       CoordJson c = new CoordJson(damage.get(i).getX(), damage.get(i).getY());
       damageJs[i] = c;
     }
 
-    ReportDamageJson reportDamageJson = new ReportDamageJson(new CoordinatesJson(damageJs));
+    //ReportDamageJson reportDamageJson = new ReportDamageJson(new CoordinatesJson(damageJs));
+    CoordinatesJson reportDamageJson = new CoordinatesJson(damageJs);
+
     JsonNode jsonResponse = JsonUtils.serializeRecord(reportDamageJson);
     MessageJson message = new MessageJson("report-damage", jsonResponse);
 

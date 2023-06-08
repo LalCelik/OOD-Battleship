@@ -121,15 +121,17 @@ public class AiPlayer implements Player {
     return data.getShots();
   }
 
-  /**
+  /*
    * Given the list of shots the opponent has fired on this player's board, report which
    * shots hit a ship on this player's board.
    *
    * @param opponentShotsOnBoard the opponent's shots on this player's board
    * @return a filtered list of the given shots that contain all locations of shots that hit a ship
    */
+
   @Override
   public List<Coord> reportDamage(List<Coord> opponentShotsOnBoard) {
+    System.out.println("Im in report damage");
     List<Coord> hits = new ArrayList<>();
     for (Coord coord : opponentShotsOnBoard) {
       int y = coord.getY();
@@ -139,12 +141,30 @@ public class AiPlayer implements Player {
           if (y == data.getBoard().getGameBoard()[i][j].getY()
               && x == data.getBoard().getGameBoard()[i][j].getX()) {
             hits.add(data.getBoard().getGameBoard()[i][j]);
+            System.out.println("\n" + "the x: " + x + "the y: " + y + " HIT");
           }
         }
       }
     }
+
     return hits;
   }
+
+/*
+
+  @Override
+  public List<Coord> reportDamage(List<Coord> opponentShotsOnBoard) {
+    System.out.print("im in report damage lal");
+    List<Coord> hits = new ArrayList<>();
+    for(Coord c: opponentShotsOnBoard) {
+      if(c.getContainsShip()) {
+        hits.add(c);
+      }
+    }
+    return hits;
+  }
+*/
+
 
   /**
    * Reports to this player what shots in their previous volley returned from takeShots()

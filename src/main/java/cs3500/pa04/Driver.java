@@ -15,6 +15,9 @@ public class Driver {
    *
    * @param args - no command line args required
    */
+
+  //horizontal --> right (positive x)
+  //vertical --> down (positive y)
   public static void main(String[] args) {
 
 
