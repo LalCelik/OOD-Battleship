@@ -317,11 +317,13 @@ public class ProxyController implements BattleSalvoController {
     /*// updates AI game board with the shots
     this.data.getBoard().updateBoard(shots);*/
 
+// updates AI game board with the shots
+    this.data.getBoard().updateBoard(shots);
+
     // filters successful hits
     List<Coord> damage = this.player.reportDamage(shots);
 
-    // updates AI game board with the shots
-    this.data.getBoard().updateBoard(shots);
+
 
     CoordJson[] damageJs = new CoordJson[damage.size()];
     //CoordinatesJson damageJs = new CoordinatesJson(new CoordJson[damage.size()]);

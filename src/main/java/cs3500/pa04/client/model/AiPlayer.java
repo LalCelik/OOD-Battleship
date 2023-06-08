@@ -137,11 +137,12 @@ public class AiPlayer implements Player {
       int y = coord.getY();
       int x = coord.getX();
       for (int i = 0; i < data.getBoard().getGameBoard().length; i++) {
-        for (int j = 0; x < data.getBoard().getGameBoard()[i].length; x++) {
+        for (int j = 0; j < data.getBoard().getGameBoard()[i].length; j++) {
           if (y == data.getBoard().getGameBoard()[i][j].getY()
               && x == data.getBoard().getGameBoard()[i][j].getX()) {
+            //&& coord.getContainsShip()
             hits.add(data.getBoard().getGameBoard()[i][j]);
-            System.out.println("\n" + "the x: " + x + "the y: " + y + " HIT");
+            System.out.println("\n" + "the x: " + x + " the y: " + y + " HIT");
           }
         }
       }
