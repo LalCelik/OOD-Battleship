@@ -275,7 +275,7 @@ public class ProxyController implements BattleSalvoController {
     for (int i = 0; i < shots.size(); i++) {
       coords[i] = new CoordJson(shots.get(i).getX(), shots.get(i).getY());
     }
-    //
+
     CoordinatesJson coordList = new CoordinatesJson(coords);
 
 
@@ -287,6 +287,7 @@ public class ProxyController implements BattleSalvoController {
 
     //added
     JsonNode finalMessage = JsonUtils.serializeRecord(message);
+
     System.out.println(finalMessage);
     this.out.println(finalMessage);
   }
@@ -318,12 +319,10 @@ public class ProxyController implements BattleSalvoController {
     this.data.getBoard().updateBoard(shots);*/
 
 // updates AI game board with the shots
-    this.data.getBoard().updateBoard(shots);
 
     // filters successful hits
     List<Coord> damage = this.player.reportDamage(shots);
-
-
+    this.data.getBoard().updateBoard(shots);
 
     CoordJson[] damageJs = new CoordJson[damage.size()];
     //CoordinatesJson damageJs = new CoordinatesJson(new CoordJson[damage.size()]);

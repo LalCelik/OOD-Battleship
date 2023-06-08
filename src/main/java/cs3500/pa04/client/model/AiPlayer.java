@@ -132,6 +132,35 @@ public class AiPlayer implements Player {
   @Override
   public List<Coord> reportDamage(List<Coord> opponentShotsOnBoard) {
     System.out.println("Im in report damage");
+
+    //this.data.getBoard().updateBoard(opponentShotsOnBoard);
+
+    List<Coord> hits = new ArrayList<>();
+
+    for(Coord c : opponentShotsOnBoard) {
+      if(this.data.getBoard().shipCoords().contains(c)) {
+        hits.add(c);
+        System.out.println("Im in hereeee");
+      }
+    }
+
+    return hits;
+  }
+
+
+
+
+
+
+
+  /*
+
+  @Override
+  public List<Coord> reportDamage(List<Coord> opponentShotsOnBoard) {
+    System.out.println("Im in report damage");
+
+    this.data.getBoard().updateBoard(opponentShotsOnBoard);
+
     List<Coord> hits = new ArrayList<>();
     for (Coord coord : opponentShotsOnBoard) {
       int y = coord.getY();
@@ -139,8 +168,8 @@ public class AiPlayer implements Player {
       for (int i = 0; i < data.getBoard().getGameBoard().length; i++) {
         for (int j = 0; j < data.getBoard().getGameBoard()[i].length; j++) {
           if (y == data.getBoard().getGameBoard()[i][j].getY()
-              && x == data.getBoard().getGameBoard()[i][j].getX()) {
-            //&& coord.getContainsShip()
+              && x == data.getBoard().getGameBoard()[i][j].getX()
+              && coord.getContainsShip()) {
             hits.add(data.getBoard().getGameBoard()[i][j]);
             System.out.println("\n" + "the x: " + x + " the y: " + y + " HIT");
           }
@@ -150,6 +179,8 @@ public class AiPlayer implements Player {
 
     return hits;
   }
+*/
+
 
 /*
 
@@ -164,6 +195,7 @@ public class AiPlayer implements Player {
     }
     return hits;
   }
+
 */
 
 

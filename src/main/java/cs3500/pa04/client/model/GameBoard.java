@@ -1,5 +1,6 @@
 package cs3500.pa04.client.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -27,6 +28,14 @@ public class GameBoard {
     this.ships = ships;
   }
 
+  public ArrayList<Coord> shipCoords() {
+    ArrayList<Coord> shipCoords = new ArrayList<>();
+    for (Ship s : this.ships) {
+      shipCoords.addAll(s.getCoords());
+    }
+    return shipCoords;
+  }
+
   /**
    * Update board based on the given list of
    * coordinate attacks from the enemy player.
@@ -38,6 +47,7 @@ public class GameBoard {
       int x = hit.getX();
       int y = hit.getY();
       this.gameBoard[y][x].hit();
+
       for (Ship s : ships) {
         for (Coord c : s.getCoords()) {
           if (c.getX() == x && c.getY() == y) {
