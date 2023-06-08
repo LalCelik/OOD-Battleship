@@ -11,83 +11,16 @@ import java.util.Random;
 public class RandomBoardGen {
 
   ArrayList<Coord> coordsChecked = new ArrayList<>();
+  Random rand;
 
-  public static List<Ship> lalSetup(int height, int width, Map<ShipType, Integer> specifications) {
-
-    List<Ship> emptShips = new ArrayList<>();
-
-    GameBoard board = new GameBoard(height, width, emptShips);
-    List<Ship> newShip = new ArrayList<>();
-
-    int numOfCarrier = specifications.get(ShipType.CARRIER);
-    int numOfBattleShip = specifications.get(ShipType.BATTLESHIP);
-    int numOfDestroyer = specifications.get(ShipType.DESTROYER);
-    int numOfSubmarine = specifications.get(ShipType.SUBMARINE);
-
-    RandomBoardGen randBoard = new RandomBoardGen();
-    List<Coord> listCoordAll = new ArrayList<>();
-    Coord falseCoord = new Coord(-1, -1);
-    listCoordAll.add(falseCoord);
-
-    for(int i = 0; i < numOfCarrier; i++) {
-      Ship thisShip = randBoard.getRandomCoordFirst(board, ShipType.CARRIER);
-      newShip.add(thisShip);
-
-    }
-
-    for(int i = 0; i < numOfBattleShip; i++) {
-      Ship thisShip = randBoard.getRandomCoordFirst(board, ShipType.BATTLESHIP);
-      newShip.add(thisShip);
-    }
-
-    for(int i = 0; i < numOfDestroyer; i++) {
-      Ship thisShip = randBoard.getRandomCoordFirst(board, ShipType.DESTROYER);
-      newShip.add(thisShip);
-    }
-
-    for(int i = 0; i < numOfSubmarine; i++) {
-      Ship thisShip = randBoard.getRandomCoordFirst(board, ShipType.SUBMARINE);
-      newShip.add(thisShip);
-    }
-    //listShips = newShip;
-    return newShip;
+  RandomBoardGen(Random rand) {
+    this.rand = rand;
   }
-
-/*
-  @Override
-  public List<Ship> meredithSetup(int height, int width, Map<ShipType, Integer> specifications) {
-
-    List<Ship> ships = new ArrayList<>();
-    for (int j = 0; j < specifications.get(ShipType.BATTLESHIP); j++) {
-      ships.add(new Ship(ShipType.BATTLESHIP, new ArrayList<Coord>()));
-    }
-    for (int j = 0; j < specifications.get(ShipType.CARRIER); j++) {
-      ships.add(new Ship(ShipType.CARRIER, new ArrayList<Coord>()));
-    }
-    for (int j = 0; j < specifications.get(ShipType.SUBMARINE); j++) {
-      ships.add(new Ship(ShipType.SUBMARINE, new ArrayList<Coord>()));
-    }
-    for (int j = 0; j < specifications.get(ShipType.DESTROYER); j++) {
-      ships.add(new Ship(ShipType.DESTROYER, new ArrayList<Coord>()));
-    }
-    ships.sort(Comparator.comparingInt((Ship ship) -> ship.getType().getLength()));
-    Collections.shuffle(ships, rand);
-
-    for (int i = 0; i < ships.size(); i++) {
-      for (int j = 0; j < ships.get(i).getType().getLength(); j++) {
-        ships.get(i).getCoords().add(new Coord(i, j, true));
-      }
-    }
-
-    return ships;
-  }
-  */
 
   public Ship getRandomCoordFirst(GameBoard board, ShipType shipType) {
 
     ArrayList<Coord> arrayCoordThisShip = new ArrayList<>();
     Ship newShip = new Ship(shipType, arrayCoordThisShip);
-    Random rand = new Random();
 
     int randHeight2 = rand.nextInt(board.getHeight());
     int randWidth2 = rand.nextInt(board.getWidth());

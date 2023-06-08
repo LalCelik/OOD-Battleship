@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import cs3500.pa04.client.model.AiData;
 import cs3500.pa04.client.model.AiPlayer;
+import cs3500.pa04.client.model.Coord;
 import cs3500.pa04.client.model.GameBoard;
 import cs3500.pa04.client.model.GameType;
 import cs3500.pa04.client.model.Ship;
@@ -18,17 +19,20 @@ import cs3500.pa04.json.Message.ReportDamageJson;
 import cs3500.pa04.json.Message.SetupJson;
 import cs3500.pa04.json.Message.SuccessfulHitsJson;
 import cs3500.pa04.json.Message.TakeShotsJson;
+import cs3500.pa04.json.Objects.CoordJson;
+import cs3500.pa04.json.Objects.CoordinatesJson;
 import cs3500.pa04.json.Objects.FleetJson;
 import cs3500.pa04.json.Objects.ShipJson;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStreamWriter;
+import java.io.PrintStream;
 import java.net.Socket;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 
 /**
  * Represents a proxy controller for the BattleSalvo game
@@ -36,7 +40,7 @@ import java.util.Map;
 public class ProxyController implements BattleSalvoController {
   private final Socket server;
   private final InputStream in;
-  private final OutputStreamWriter out;
+  private final PrintStream out;
   private AiPlayer player;
   private AiData data;
   private final ObjectMapper mapper = new ObjectMapper();
@@ -54,11 +58,10 @@ public class ProxyController implements BattleSalvoController {
       throw new RuntimeException(e);
     }
     try {
-      this.out = new OutputStreamWriter(server.getOutputStream());
+      this.out = new PrintStream(server.getOutputStream());
     } catch (IOException e) {
       throw new RuntimeException(e);
     }
-    this.player = new AiPlayer(this.data);
   }
 
   /**
@@ -86,24 +89,20 @@ public class ProxyController implements BattleSalvoController {
     String name = message.messageName();
     JsonNode arguments = message.arguments();
 
-    try {
-      if (name.equals("join")) {
-        out.write(this.handleJoin(arguments).toString());
-      } else if (name.equals("setup")) {
-        out.write(this.handleSetup(arguments).toString());
-      } else if (name.equals("take-shots")) {
-        out.write(this.handleTakeShots(arguments).toString());
-      } else if (name.equals("report-damage")) {
-        out.write(this.handleReportDamage(arguments).toString());
-      } else if (name.equals("successful-hits")) {
-        out.write(this.handleSuccess(arguments).toString());
-      } else if (name.equals("end-game")) {
-        out.write(this.handleEndGame(arguments).toString());
-      } else {
-        throw new IllegalStateException("Invalid message name");
-      }
-    } catch (IOException e) {
-      throw new RuntimeException(e);
+    if (name.equals("join")) {
+      this.handleJoin(arguments);
+    } else if (name.equals("setup")) {
+      this.handleSetup(arguments);
+    } else if (name.equals("take-shots")) {
+      this.handleTakeShots(arguments);
+    } else if (name.equals("report-damage")) {
+      this.handleReportDamage(arguments);
+    } else if (name.equals("successful-hits")) {
+      this.handleSuccess(arguments);
+    } else if (name.equals("end-game")) {
+      this.handleEndGame(arguments);
+    } else {
+      throw new IllegalStateException("Invalid message name");
     }
   }
 
@@ -111,18 +110,19 @@ public class ProxyController implements BattleSalvoController {
    * Determines the request the server has sent and delegates to
    * the corresponding method with the message arguments
    */
-  private MessageJson handleJoin(JsonNode arguments) {
+  private void handleJoin(JsonNode arguments) {
     JoinJson joinJson = new JoinJson("LalCelik", GameType.SINGLE);
     JsonNode jsonResponse = JsonUtils.serializeRecord(joinJson);
-    MessageJson clientResponse = new MessageJson("join", jsonResponse);
-    return clientResponse;
+    MessageJson message = new MessageJson("join", jsonResponse);
+    JsonNode jsonMessage = JsonUtils.serializeRecord(message);
+    this.out.println(jsonMessage);
   }
 
   /**
    * Parses the given arguments as a Setup message and returns the
    * player's setup response.
    */
-  private SetupJson handleSetup(JsonNode arguments) {
+  private void handleSetup(JsonNode arguments) {
 
     JsonNode widthJson = arguments.get("width");
     int width = mapper.convertValue(widthJson, Integer.class);
@@ -142,9 +142,19 @@ public class ProxyController implements BattleSalvoController {
 
     FleetJson fleetJson = new FleetJson(shipArray(listShips));
 
-    return null;
+    SetupJson setupJson = new SetupJson(fleetJson);
+    JsonNode jsonResponse = JsonUtils.serializeRecord(setupJson);
+    MessageJson message = new MessageJson("setup", jsonResponse);
+    this.out.println(message);
   }
 
+
+  /**
+   * Given a list of ships, converts each one to ship jsons and returns them in an array
+   *
+   * @param listShips the list ships
+   * @return the ship json [ ]
+   */
   public ShipJson[] shipArray(List<Ship> listShips) {
     ShipJson[] shipArray = new ShipJson[this.data.getBoard().getShips().size()];
     for(int i = 0; i < shipArray.length; i++) {
@@ -156,7 +166,11 @@ public class ProxyController implements BattleSalvoController {
     return shipArray;
   }
 
-
+  /**
+   * Given a list of ship amounts, returns a hashmap of their specifications
+   *
+   * @return a hashmap of fleet sizes
+   */
   private Map<ShipType, Integer> makeMap(ArrayList<Integer> nums) {
     Map<ShipType, Integer> map = new HashMap<>();
     map.put(ShipType.CARRIER, nums.get(0));
@@ -166,6 +180,11 @@ public class ProxyController implements BattleSalvoController {
     return map;
   }
 
+  /**
+   * Given a JsonNode holding a fleet of ships, returns a hashmap of the fleet
+   *
+   * @return a hashmap of fleet specifications
+   */
   private Map<ShipType, Integer> makeFleetMap(JsonNode fleetJsonNode) {
 
     ArrayList<Integer> fleetSizes = new ArrayList<>();
@@ -192,31 +211,73 @@ public class ProxyController implements BattleSalvoController {
    * Parses the given arguments as a TakeShots message and returns the
    * player's TakeShots response.
    */
-  private TakeShotsJson handleTakeShots(JsonNode arguments) {
-    return null;
+  private void handleTakeShots(JsonNode arguments) {
+    List<Coord> shots = this.player.takeShots();
+    CoordJson[] coords = new CoordJson[shots.size()];
+    for (int i = 0; i < shots.size(); i++) {
+      coords[i] = new CoordJson(shots.get(i).getX(), shots.get(i).getY());
+    }
+    CoordinatesJson coordList = new CoordinatesJson(coords);
+
+    TakeShotsJson takeShotsJson = new TakeShotsJson(coordList);
+    JsonNode jsonResponse = JsonUtils.serializeRecord(takeShotsJson);
+    MessageJson message = new MessageJson("take-shots", jsonResponse);
+    this.out.println(message);
   }
 
   /**
    * Parses the given arguments as a ReportDamage message and returns the
    * player's ReportDamage response.
    */
-  private ReportDamageJson handleReportDamage(JsonNode arguments) {
-    return null;
+  private void handleReportDamage(JsonNode arguments) {
+    JsonNode coordinates = arguments.get("coordinates");
+    CoordJson[] coordList = mapper.convertValue(coordinates, CoordJson[].class);
+    List<CoordJson> newCoordJsList = Arrays.stream(coordList).toList();
+    List<Coord> shots = new ArrayList<>();
+    for (CoordJson coordJson : newCoordJsList) { // converts to Coord
+      Coord c = new Coord(coordJson.xcoord(), coordJson.ycoord());
+      shots.add(c);
+    }
+
+    // updates AI game board with the shots
+    this.data.getBoard().updateBoard(shots);
+
+    // filters successful hits
+    List<Coord> damage = this.player.reportDamage(shots);
+    CoordJson[] damageJs = new CoordJson[damage.size()];
+    for (int i = 0; i < damage.size(); i++) { // converts to CoordJson
+      CoordJson c = new CoordJson(damage.get(i).getX(), damage.get(i).getY());
+      damageJs[i] = c;
+    }
+
+    ReportDamageJson reportDamageJson = new ReportDamageJson(new CoordinatesJson(damageJs));
+    JsonNode jsonResponse = JsonUtils.serializeRecord(reportDamageJson);
+    MessageJson message = new MessageJson("report-damage", jsonResponse);
+    this.out.println(message);
   }
 
   /**
    * Parses the given arguments as a SuccessfulHits message and returns the
    * player's SuccessfulHits response.
+   * TODO do we need to do anything to our board here? or is it just returning empty args to the server?
+   * TODO maybe this could be used for our take shots algorithm later...
    */
-  private SuccessfulHitsJson handleSuccess(JsonNode arguments) {
-    return null;
+  private void handleSuccess(JsonNode arguments) {
+    SuccessfulHitsJson successfulHitsJson = new SuccessfulHitsJson();
+    JsonNode jsonResponse = JsonUtils.serializeRecord(successfulHitsJson);
+    MessageJson message = new MessageJson("successful-hits", jsonResponse);
+    this.out.println(message);
   }
 
   /**
    * Parses the given arguments as an Endgame message and returns the
    * player's EndGame response.
+   * TODO same question as above. How does the server know all of our ships are down? Is it still only based on the amount of shots we can make?
    */
-  private EndGameJson handleEndGame(JsonNode arguments) {
-    return null;
+  private void handleEndGame(JsonNode arguments) {
+    EndGameJson successfulHitsJson = new EndGameJson();
+    JsonNode jsonResponse = JsonUtils.serializeRecord(successfulHitsJson);
+    MessageJson message = new MessageJson("end-game", jsonResponse);
+    this.out.println(message);
   }
 }

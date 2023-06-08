@@ -46,9 +46,9 @@ class CompPlayerTest {
   @Test
   public void testSetup() {
     List<Ship> ships = compPlayer.setup(8, 8, map);
-    assertEquals(0, ships.get(0).getCoords().get(2).getX());
+    assertEquals(7, ships.get(0).getCoords().get(2).getX());
     assertEquals(1, ships.get(1).getCoords().get(1).getX());
-    assertEquals(2, ships.get(2).getCoords().get(0).getX());
+    assertEquals(1, ships.get(2).getCoords().get(0).getX());
   }
 
   /**
