@@ -13,6 +13,7 @@ import java.util.Random;
 public class UserPlayer implements Player {
   private final Random rand;
   private final UserData data;
+  private RandomBoardGen randBoard;
 
   /**
    * Instantiates a new UserPlayer.
@@ -68,28 +69,7 @@ public class UserPlayer implements Player {
    */
   @Override
   public List<Ship> setup(int height, int width, Map<ShipType, Integer> specifications) {
-    List<Ship> ships = new ArrayList<>();
-    for (int j = 0; j < specifications.get(ShipType.BATTLESHIP); j++) {
-      ships.add(new Ship(ShipType.BATTLESHIP, new ArrayList<Coord>()));
-    }
-    for (int j = 0; j < specifications.get(ShipType.CARRIER); j++) {
-      ships.add(new Ship(ShipType.CARRIER, new ArrayList<Coord>()));
-    }
-    for (int j = 0; j < specifications.get(ShipType.SUBMARINE); j++) {
-      ships.add(new Ship(ShipType.SUBMARINE, new ArrayList<Coord>()));
-    }
-    for (int j = 0; j < specifications.get(ShipType.DESTROYER); j++) {
-      ships.add(new Ship(ShipType.DESTROYER, new ArrayList<Coord>()));
-    }
-    ships.sort(Comparator.comparingInt((Ship ship) -> ship.getType().getLength()));
-    Collections.shuffle(ships, rand);
-
-    for (int i = 0; i < ships.size(); i++) {
-      for (int j = 0; j < ships.get(i).getType().getLength(); j++) {
-        ships.get(i).getCoords().add(new Coord(i, j));
-      }
-    }
-    return ships;
+    return randBoard.lalSetup(height, width, specifications);
   }
 
   /**

@@ -14,6 +14,7 @@ import cs3500.pa04.json.Message.SuccessfulHitsJson;
 import cs3500.pa04.json.Message.TakeShotsJson;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStreamWriter;
 import java.io.PrintStream;
 import java.net.Socket;
 
@@ -24,7 +25,7 @@ import java.net.Socket;
 public class ProxyController implements BattleSalvoController {
   private final Socket server;
   private final InputStream in;
-  private final PrintStream out;
+  private final OutputStreamWriter out;
   private final AiPlayer player;
   private final ObjectMapper mapper = new ObjectMapper();
 
@@ -42,7 +43,7 @@ public class ProxyController implements BattleSalvoController {
       throw new RuntimeException(e);
     }
     try {
-      this.out = new PrintStream(server.getOutputStream());
+      this.out = new OutputStreamWriter(server.getOutputStream());
     } catch (IOException e) {
       throw new RuntimeException(e);
     }
@@ -74,20 +75,24 @@ public class ProxyController implements BattleSalvoController {
     String name = message.messageName();
     JsonNode arguments = message.arguments();
 
-    if (name.equals("join")) {
-      this.handleJoin(arguments);
-    } else if (name.equals("setup")) {
-      this.handleSetup(arguments);
-    } else if (name.equals("take-shots")) {
-      this.handleTakeShots(arguments);
-    } else if (name.equals("report-damage")) {
-      this.handleReportDamage(arguments);
-    } else if (name.equals("successful-hits")) {
-      this.handleSuccess(arguments);
-    } else if (name.equals("end-game")) {
-      this.handleEndGame(arguments);
-    } else {
-      throw new IllegalStateException("Invalid message name");
+    try {
+      if (name.equals("join")) {
+          out.write(this.handleJoin(arguments).toString());
+      } else if (name.equals("setup")) {
+        this.handleSetup(arguments);
+      } else if (name.equals("take-shots")) {
+        this.handleTakeShots(arguments);
+      } else if (name.equals("report-damage")) {
+        this.handleReportDamage(arguments);
+      } else if (name.equals("successful-hits")) {
+        this.handleSuccess(arguments);
+      } else if (name.equals("end-game")) {
+        this.handleEndGame(arguments);
+      } else {
+        throw new IllegalStateException("Invalid message name");
+      }
+    } catch (IOException e) {
+      throw new RuntimeException(e);
     }
   }
 
@@ -96,7 +101,7 @@ public class ProxyController implements BattleSalvoController {
    * the corresponding method with the message arguments
    */
   private JoinJson handleJoin(JsonNode arguments) {
-
+    return null;
   }
 
   /**
@@ -104,7 +109,7 @@ public class ProxyController implements BattleSalvoController {
    * player's setup response.
    */
   private SetupJson handleSetup(JsonNode arguments) {
-
+    return null;
   }
 
   /**
@@ -112,7 +117,7 @@ public class ProxyController implements BattleSalvoController {
    * player's TakeShots response.
    */
   private TakeShotsJson handleTakeShots(JsonNode arguments) {
-
+    return null;
   }
 
   /**
@@ -120,7 +125,7 @@ public class ProxyController implements BattleSalvoController {
    * player's ReportDamage response.
    */
   private ReportDamageJson handleReportDamage(JsonNode arguments) {
-
+    return null;
   }
 
   /**
@@ -128,7 +133,7 @@ public class ProxyController implements BattleSalvoController {
    * player's SuccessfulHits response.
    */
   private SuccessfulHitsJson handleSuccess(JsonNode arguments) {
-
+    return null;
   }
 
   /**
@@ -136,6 +141,6 @@ public class ProxyController implements BattleSalvoController {
    * player's EndGame response.
    */
   private EndGameJson handleEndGame(JsonNode arguments) {
-
+    return null;
   }
 }

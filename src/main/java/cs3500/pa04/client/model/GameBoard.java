@@ -112,4 +112,21 @@ public class GameBoard {
     }
     return empty;
   }
+
+  /**
+   Gets height*
+   @return height
+   */
+  public int getHeight() {
+
+    return gameBoard.length;
+  }
+  /**
+   Gets width*
+   @return width
+   */
+  public int getWidth() {
+
+    return gameBoard[0].length;
+  }
 }
