@@ -15,31 +15,18 @@ public class Driver {
    *
    * @param args - no command line args required
    */
-
-  //horizontal --> right (positive x) wlek;l
-  //vertical --> down (positive y) asjdlkasd
   public static void main(String[] args) {
-
-
-    String host = "0.0.0.0";
-    int port = 35001;
-    try {
-      Driver.runClient(host, port);
-    } catch (IOException e) {
-      throw new RuntimeException(e);
-    }
-  }
-
-/*
     if (args.length == 0) {
       ConsoleController c = new ConsoleController(new InputStreamReader(System.in), System.out);
       c.play();
-    } else {
-      throw new IllegalArgumentException();
+    } else if (args.length == 2) {
+      try {
+        Driver.runClient(args[0], Integer.parseInt(args[1]));
+      } catch (IOException e) {
+        throw new RuntimeException("Cannot connect to server");
+      }
     }
   }
-  */
-
   private static void runClient(String host, int port)
       throws IOException, IllegalStateException {
     Socket server = new Socket(host, port);
