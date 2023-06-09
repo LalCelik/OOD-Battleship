@@ -10,6 +10,7 @@ import java.net.Socket;
  * This is the main driver of this project.
  */
 public class Driver {
+
   /**
    * Project entry point
    *
@@ -20,17 +21,21 @@ public class Driver {
       ConsoleController c = new ConsoleController(new InputStreamReader(System.in), System.out);
       c.play();
     } else if (args.length == 2) {
-      try {
         Driver.runClient(args[0], Integer.parseInt(args[1]));
-      } catch (IOException e) {
-        throw new RuntimeException("Cannot connect to server");
-      }
     }
   }
-  private static void runClient(String host, int port)
-      throws IOException, IllegalStateException {
-    Socket server = new Socket(host, port);
-    ProxyController proxyController = new ProxyController(server); //new ConsoleController(new InputStreamReader(System.in), System.out)
+
+  /**
+   * Plays the BattleSalvo game on the given server
+   */
+  private static void runClient(String host, int port) {
+    Socket server;
+    try {
+      server = new Socket(host, port);
+    } catch (IOException e) {
+      throw new RuntimeException("Cannot connect to server");
+    }
+    ProxyController proxyController = new ProxyController(server);
     proxyController.play();
   }
 }
