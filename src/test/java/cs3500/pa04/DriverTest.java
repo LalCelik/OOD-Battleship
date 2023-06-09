@@ -18,7 +18,7 @@ class DriverTest {
    */
   @Test
   public void testMain() {
-    String[] args = {"1", "2", "3"};
+    String[] args = {"hi", "hi"};
     assertThrows(IllegalArgumentException.class,
         () -> main(args));
   }

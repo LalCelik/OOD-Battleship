@@ -72,15 +72,11 @@ public class ProxyController implements BattleSalvoController {
   public void play() {
     try {
       JsonParser parser = this.mapper.getFactory().createParser(this.in);
-
-      //this is wrong
-      //check is the server is sending a message
       while (!this.server.isClosed()) {
-//        System.out.println(parser.readValueAs(Object.class).toString());
         MessageJson message = parser.readValueAs(MessageJson.class);
         String str = delegateMessage(message);
         if(str.equals("end-game")) {
-          break;
+          this.server.close();
         }
       }
     } catch (IOException e) {
@@ -97,10 +93,6 @@ public class ProxyController implements BattleSalvoController {
     JsonNode arguments = message.arguments();
 
     System.out.println(name);
-    //doesn't grab arguments correctly
-
-    //JsonNode widthJson = arguments.get("width");
-    //String nameString = mapper.convertValue(widthJson, Integer.class);
 
     if (name.equals("join")) {
       this.handleJoin(arguments);
@@ -164,8 +156,6 @@ public class ProxyController implements BattleSalvoController {
 
     FleetJson fleetJson = new FleetJson(shipArray(listShips));
 
-    //SetupJson setupJson = new SetupJson(fleetJson);
-
     JsonNode jsonResponse = JsonUtils.serializeRecord(fleetJson);
 
     MessageJson message = new MessageJson("setup", jsonResponse);
@@ -219,52 +209,6 @@ public class ProxyController implements BattleSalvoController {
     return map;
   }
 
-
-/*
-  *//**
-   * Given a list of ship amounts, returns a hashmap of their specifications
-   *
-   * @return a hashmap of fleet sizes
-   *//*
-  private Map<ShipType, Integer> makeMap(ArrayList<Integer> nums) {
-    Map<ShipType, Integer> map = new HashMap<>();
-    map.put(ShipType.CARRIER, nums.get(0));
-    map.put(ShipType.BATTLESHIP, nums.get(1));
-    //switched submarine and destroyer
-    map.put(ShipType.DESTROYER, nums.get(2));
-    map.put(ShipType.SUBMARINE, nums.get(3));
-    return map;
-  }
-
-  *//**
-   * Given a JsonNode holding a fleet of ships, returns a hashmap of the fleet
-   *
-   * @return a hashmap of fleet specifications
-   *//*
-  private Map<ShipType, Integer> makeFleetMap(JsonNode fleetJsonNode) {
-
-    ArrayList<Integer> fleetSizes = new ArrayList<>();
-    JsonNode carrierJsonNode = fleetJsonNode.get("CARRIER");
-    int carrierJson = mapper.convertValue(carrierJsonNode, Integer.class);
-    fleetSizes.add(carrierJson);
-
-    JsonNode battleShipJsonNode = fleetJsonNode.get("BATTLESHIP");
-    int battleShipJson = mapper.convertValue(battleShipJsonNode, Integer.class);
-    fleetSizes.add(battleShipJson);
-
-    JsonNode destroyerJsonNode = fleetJsonNode.get("DESTROYER");
-    int destroyerJson = mapper.convertValue(destroyerJsonNode, Integer.class);
-    fleetSizes.add(destroyerJson);
-
-    JsonNode submarineJsonNode = fleetJsonNode.get("SUBMARINE");
-    int submarineJson = mapper.convertValue(submarineJsonNode, Integer.class);
-    fleetSizes.add(submarineJson);
-
-    return makeMap(fleetSizes);
-  }
-  */
-
-
   /**
    * Parses the given arguments as a TakeShots message and returns the
    * player's TakeShots response.
@@ -278,14 +222,9 @@ public class ProxyController implements BattleSalvoController {
     }
 
     CoordinatesJson coordList = new CoordinatesJson(coords);
-
-    //TakeShotsJson takeShotsJson = new TakeShotsJson(coordList);
-    //ut cordlist instead of takeShots
     JsonNode jsonResponse = JsonUtils.serializeRecord(coordList);
-
     MessageJson message = new MessageJson("take-shots", jsonResponse);
 
-    //added
     JsonNode finalMessage = JsonUtils.serializeRecord(message);
 
     System.out.println(finalMessage);

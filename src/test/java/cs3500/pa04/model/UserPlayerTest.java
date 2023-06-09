@@ -11,28 +11,25 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * Test CompPlayer class.
+ * Test the UserPlayer class.
  */
-class CompPlayerTest {
-  private AiPlayer compPlayer;
+class UserPlayerTest {
+  private UserPlayer userplayer;
   private Map<ShipType, Integer> map;
+  private ArrayList<Coord> shots;
 
   /**
    * Innit.
    */
   @BeforeEach
   public void innit() {
-    Coord c1 = new Coord(1, 0);
-    c1.setContainsShip();
     List<Ship> ships = new ArrayList<>(List.of(new Ship(ShipType.SUBMARINE, new ArrayList<>(
         Arrays.asList(new Coord(0, 0),
             new Coord(1, 0), new Coord(2, 0))))));
-    Coord c2 = new Coord(0, 0);
-    c2.setContainsShip();
-    ArrayList<Coord> shots = new ArrayList<>(List.of(c2,
-        new Coord(0, 1),
-        new Coord(0, 2)));
-    compPlayer = new AiPlayer(new AiData(new GameBoard(8, 8, ships), shots), 8);
+    shots = new ArrayList<>(List.of(new Coord(0, 0),
+                                    new Coord(0, 1),
+                                    new Coord(0, 2)));
+    userplayer = new UserPlayer(new UserData(new GameBoard(8, 8, ships), shots), 8);
     map = new HashMap<>();
     map.put(ShipType.BATTLESHIP, 2);
     map.put(ShipType.CARRIER, 2);
@@ -45,10 +42,18 @@ class CompPlayerTest {
    */
   @Test
   public void testSetup() {
-    List<Ship> ships = compPlayer.setup(8, 8, map);
-    assertEquals(7, ships.get(0).getCoords().get(2).getX());
+    List<Ship> ships = userplayer.setup(8, 8, map);
+    assertEquals(4, ships.get(0).getCoords().get(2).getX());
     assertEquals(1, ships.get(1).getCoords().get(1).getX());
-    assertEquals(1, ships.get(2).getCoords().get(0).getX());
+    assertEquals(3, ships.get(2).getCoords().get(0).getX());
+  }
+
+  /**
+   * Test takeShots method.
+   */
+  @Test
+  public void testTakeShots() {
+    assertEquals(shots.get(0).getY(), userplayer.takeShots().get(0).getY());
   }
 
   /**
@@ -57,9 +62,8 @@ class CompPlayerTest {
   @Test
   public void testReportDamage() {
     assertEquals(0,
-        compPlayer.reportDamage(new ArrayList<>(List.of(new Coord(2, 0),
+        userplayer.reportDamage(new ArrayList<>(List.of(new Coord(2, 0),
             new Coord(4, 4),
             new Coord(2, 6)))).size());
   }
-
 }

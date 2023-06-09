@@ -70,7 +70,6 @@ public class AiPlayer implements Player {
    */
   @Override
   public List<Ship> setup(int height, int width, Map<ShipType, Integer> specifications) {
-
       List<Ship> emptShips = new ArrayList<>();
 
       GameBoard board = new GameBoard(height, width, emptShips);
@@ -89,7 +88,6 @@ public class AiPlayer implements Player {
       for(int i = 0; i < numOfCarrier; i++) {
         Ship thisShip = randBoard.getRandomCoordFirst(board, ShipType.CARRIER);
         newShip.add(thisShip);
-
       }
 
       for(int i = 0; i < numOfBattleShip; i++) {
@@ -106,7 +104,6 @@ public class AiPlayer implements Player {
         Ship thisShip = randBoard.getRandomCoordFirst(board, ShipType.SUBMARINE);
         newShip.add(thisShip);
       }
-      //listShips = newShip;
       return newShip;
     }
 
@@ -116,40 +113,10 @@ public class AiPlayer implements Player {
    *
    * @return the locations of shots on the opponent's board
    */
-
-/*
-
   @Override
   public List<Coord> takeShots() {
-    ArrayList<Coord> alreadyHit = new ArrayList<>();
-    return data.getShots(alreadyHit, this.data.getBoard());
-  }
-*/
-
-  @Override
-  public List<Coord> takeShots() {
-
     return this.data.getShots();
   }
-
-/*
-
-  public List<Coord> randShots(GameBoard board, int numberOfShips) {
-
-    List<Coord> coordsShot = new ArrayList<>();
-    Random rand = new Random();
-
-    for (int i = 0; i <= numberOfShips; i++) {
-      int randWidth = rand.nextInt(board.getHeight());
-      int randHeight = rand.nextInt(board.getWidth());
-      Coord oneCoord = board.getGameBoard()[randWidth][randHeight];
-      coordsShot.add(oneCoord);
-    }
-
-    return coordsShot;
-  }
-*/
-
 
   /*
    * Given the list of shots the opponent has fired on this player's board, report which
@@ -158,77 +125,17 @@ public class AiPlayer implements Player {
    * @param opponentShotsOnBoard the opponent's shots on this player's board
    * @return a filtered list of the given shots that contain all locations of shots that hit a ship
    */
-
-
   @Override
   public List<Coord> reportDamage(List<Coord> opponentShotsOnBoard) {
-    System.out.println("Im in report damage");
-
-    //this.data.getBoard().updateBoard(opponentShotsOnBoard);
-
     List<Coord> hits = new ArrayList<>();
 
     for(Coord c : opponentShotsOnBoard) {
       if(this.data.getBoard().shipCoords().contains(c)) {
         hits.add(c);
-        System.out.println("Im in hereeee");
-      }
-    }
-
-    return hits;
-  }
-
-
-
-
-
-
-
-  /*
-
-  @Override
-  public List<Coord> reportDamage(List<Coord> opponentShotsOnBoard) {
-    System.out.println("Im in report damage");
-
-    this.data.getBoard().updateBoard(opponentShotsOnBoard);
-
-    List<Coord> hits = new ArrayList<>();
-    for (Coord coord : opponentShotsOnBoard) {
-      int y = coord.getY();
-      int x = coord.getX();
-      for (int i = 0; i < data.getBoard().getGameBoard().length; i++) {
-        for (int j = 0; j < data.getBoard().getGameBoard()[i].length; j++) {
-          if (y == data.getBoard().getGameBoard()[i][j].getY()
-              && x == data.getBoard().getGameBoard()[i][j].getX()
-              && coord.getContainsShip()) {
-            hits.add(data.getBoard().getGameBoard()[i][j]);
-            System.out.println("\n" + "the x: " + x + " the y: " + y + " HIT");
-          }
-        }
-      }
-    }
-
-    return hits;
-  }
-*/
-
-
-/*
-
-  @Override
-  public List<Coord> reportDamage(List<Coord> opponentShotsOnBoard) {
-    System.out.print("im in report damage lal");
-    List<Coord> hits = new ArrayList<>();
-    for(Coord c: opponentShotsOnBoard) {
-      if(c.getContainsShip()) {
-        hits.add(c);
       }
     }
     return hits;
   }
-
-*/
-
 
   /**
    * Reports to this player what shots in their previous volley returned from takeShots()

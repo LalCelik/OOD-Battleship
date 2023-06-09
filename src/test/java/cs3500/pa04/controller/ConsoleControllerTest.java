@@ -1,7 +1,8 @@
-package cs3500.pa04.client.controller;
+package cs3500.pa04.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import cs3500.pa04.client.controller.ConsoleController;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
@@ -19,7 +20,7 @@ class ConsoleControllerTest {
    */
   @Test
   public void testGameWin() {
-    int seed = 10;
+    int seed = 1;
     StringBuilder out = new StringBuilder();
     String inString = "7 6\n"
         + "24 0 0 2\n"
@@ -98,8 +99,8 @@ class ConsoleControllerTest {
     Path filename = Path.of("src/test/resources/gameLose.txt");
     try {
       String gameString = Files.readString(filename);
-      assertEquals(gameString.trim().replace("\n", "").replace("\r", ""),
-          out.toString().trim().replace("\n", "").replace("\r", ""));
+      assertEquals(gameString.trim().replaceAll("[\n\r]+", ""),
+          out.toString().trim().replaceAll("[\n\r]+", ""));
     } catch (IOException e) {
       throw new RuntimeException(e);
     }
