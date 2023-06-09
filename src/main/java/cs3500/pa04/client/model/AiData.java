@@ -1,7 +1,6 @@
 package cs3500.pa04.client.model;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 
 /**
@@ -10,7 +9,7 @@ import java.util.Random;
 public class AiData extends PlayerData {
   private final Random rand;
 
-  private ArrayList<Coord> shotList = new ArrayList<>();
+  private final ArrayList<Coord> shotList = new ArrayList<>();
 
   /**
    * Instantiates a new CompData.
