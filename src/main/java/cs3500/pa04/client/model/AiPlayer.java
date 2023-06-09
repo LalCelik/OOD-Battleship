@@ -116,10 +116,40 @@ public class AiPlayer implements Player {
    *
    * @return the locations of shots on the opponent's board
    */
+
+/*
+
   @Override
   public List<Coord> takeShots() {
-    return data.getShots();
+    ArrayList<Coord> alreadyHit = new ArrayList<>();
+    return data.getShots(alreadyHit, this.data.getBoard());
   }
+*/
+
+  @Override
+  public List<Coord> takeShots() {
+
+    return this.data.getShots();
+  }
+
+/*
+
+  public List<Coord> randShots(GameBoard board, int numberOfShips) {
+
+    List<Coord> coordsShot = new ArrayList<>();
+    Random rand = new Random();
+
+    for (int i = 0; i <= numberOfShips; i++) {
+      int randWidth = rand.nextInt(board.getHeight());
+      int randHeight = rand.nextInt(board.getWidth());
+      Coord oneCoord = board.getGameBoard()[randWidth][randHeight];
+      coordsShot.add(oneCoord);
+    }
+
+    return coordsShot;
+  }
+*/
+
 
   /*
    * Given the list of shots the opponent has fired on this player's board, report which
@@ -128,6 +158,7 @@ public class AiPlayer implements Player {
    * @param opponentShotsOnBoard the opponent's shots on this player's board
    * @return a filtered list of the given shots that contain all locations of shots that hit a ship
    */
+
 
   @Override
   public List<Coord> reportDamage(List<Coord> opponentShotsOnBoard) {

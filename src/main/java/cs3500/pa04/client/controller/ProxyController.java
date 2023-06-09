@@ -270,6 +270,7 @@ public class ProxyController implements BattleSalvoController {
    * player's TakeShots response.
    */
   private void handleTakeShots(JsonNode arguments) {
+
     List<Coord> shots = this.player.takeShots();
     CoordJson[] coords = new CoordJson[shots.size()];
     for (int i = 0; i < shots.size(); i++) {
@@ -277,7 +278,6 @@ public class ProxyController implements BattleSalvoController {
     }
 
     CoordinatesJson coordList = new CoordinatesJson(coords);
-
 
     //TakeShotsJson takeShotsJson = new TakeShotsJson(coordList);
     //ut cordlist instead of takeShots
@@ -291,6 +291,7 @@ public class ProxyController implements BattleSalvoController {
     System.out.println(finalMessage);
     this.out.println(finalMessage);
   }
+
 
   /**
    * Parses the given arguments as a ReportDamage message and returns the

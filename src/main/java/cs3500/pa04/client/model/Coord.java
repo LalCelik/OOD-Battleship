@@ -29,6 +29,19 @@ public class Coord {
     this.isVisited = true;
   }
 
+
+  @Override
+  public boolean equals(Object other) {
+    Coord o = (Coord) other;
+    return o.getX() == this.getX() && o.getY() == this.getY();
+  }
+
+  @Override
+  public int hashCode()
+  {
+    return this.xcoord * 300 + this.ycoord * 100;
+  }
+
   /**
    * Gets whether this coordinate has been visited.
    *
