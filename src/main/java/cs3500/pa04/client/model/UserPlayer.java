@@ -11,7 +11,6 @@ import java.util.Random;
 public class UserPlayer implements Player {
   private final Random rand;
   private final UserData data;
-  private RandomShipGen randBoard;
 
   /**
    * Instantiates a new UserPlayer.
@@ -78,9 +77,6 @@ public class UserPlayer implements Player {
     int numOfSubmarine = specifications.get(ShipType.SUBMARINE);
 
     RandomShipGen randBoard = new RandomShipGen(rand);
-    List<Coord> listCoordAll = new ArrayList<>();
-    Coord falseCoord = new Coord(-1, -1);
-    listCoordAll.add(falseCoord);
 
     for (int i = 0; i < numOfCarrier; i++) {
       Ship thisShip = randBoard.getRandomShip(board, ShipType.CARRIER);

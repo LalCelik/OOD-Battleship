@@ -7,7 +7,9 @@ import java.io.InputStreamReader;
 import java.net.Socket;
 
 /**
- * This is the main driver of this project.
+ * This is the main driver of BattleSalvo.
+ * Enter no command line arguments to play the game in the console.
+ * Enter two command line arguments (host, port) to play the game on a server.
  */
 public class Driver {
 

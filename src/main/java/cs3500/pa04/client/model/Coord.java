@@ -10,7 +10,7 @@ public class Coord {
   private boolean containsShip;
 
   /**
-   * Instantiates a new Coord.
+   * Instantiates a new Coordinate.
    *
    * @param x            the x
    * @param y            the y
@@ -29,13 +29,21 @@ public class Coord {
     this.isVisited = true;
   }
 
-
+  /**
+   * Compares this Coord with the given object
+   */
   @Override
   public boolean equals(Object other) {
-    Coord o = (Coord) other;
-    return o.getX() == this.getX() && o.getY() == this.getY();
+    if (other instanceof Coord o) {
+      return o.getX() == this.getX() && o.getY() == this.getY();
+    } else {
+      throw new IllegalStateException("Cannot compare object because it is not a Coord");
+    }
   }
 
+  /**
+   * Hashcode for this Coord
+   */
   @Override
   public int hashCode()
   {

@@ -9,13 +9,11 @@ import java.util.Random;
  * Representation of a player in BattleSalvo controlled artificially by the computer.
  */
 public class AiPlayer implements Player {
-
   private final Random rand;
   private final AiData data;
-  private RandomShipGen randBoard;
 
   /**
-   * Instantiates a new CompPlayer.
+   * Instantiates a new AiPlayer.
    *
    * @param data the data of the player.
    * @param seed the seed of randomness for the placement of ships on the player's game board.
@@ -26,7 +24,7 @@ public class AiPlayer implements Player {
   }
 
   /**
-   * Instantiates a new CompPlayer.
+   * Instantiates a new AiPlayer.
    *
    * @param data the data
    */
@@ -36,7 +34,7 @@ public class AiPlayer implements Player {
   }
 
   /**
-   * Instantiates a new CompData given a Random.
+   * Instantiates a new AiData given a Random.
    *
    * @param data the data
    * @param rand the randomness of the placement of the ships on the player's game board
@@ -79,9 +77,6 @@ public class AiPlayer implements Player {
       int numOfSubmarine = specifications.get(ShipType.SUBMARINE);
 
       RandomShipGen randBoard = new RandomShipGen(rand);
-      List<Coord> listCoordAll = new ArrayList<>();
-      Coord falseCoord = new Coord(-1, -1);
-      listCoordAll.add(falseCoord);
 
       for(int i = 0; i < numOfCarrier; i++) {
         Ship thisShip = randBoard.getRandomShip(board, ShipType.CARRIER);
@@ -116,7 +111,7 @@ public class AiPlayer implements Player {
     return this.data.getShots();
   }
 
-  /*
+  /**
    * Given the list of shots the opponent has fired on this player's board, report which
    * shots hit a ship on this player's board.
    *

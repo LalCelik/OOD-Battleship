@@ -2,11 +2,8 @@ package cs3500.pa04.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 
-import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import cs3500.pa04.client.controller.ProxyController;
 import cs3500.pa04.client.model.AiData;
 import cs3500.pa04.client.model.AiPlayer;
@@ -15,28 +12,19 @@ import cs3500.pa04.client.model.GameBoard;
 import cs3500.pa04.client.model.GameResult;
 import cs3500.pa04.client.model.GameType;
 import cs3500.pa04.client.model.Ship;
-import cs3500.pa04.client.model.ShipDirection;
 import cs3500.pa04.client.model.ShipType;
 import cs3500.pa04.json.Message.EndGameJson;
 import cs3500.pa04.json.Message.JoinJson;
 import cs3500.pa04.json.Message.JsonUtils;
 import cs3500.pa04.json.Message.MessageJson;
-import cs3500.pa04.json.Message.ReportDamageJson;
 import cs3500.pa04.json.Message.ReportDamageJsonReq;
-import cs3500.pa04.json.Message.SetupJson;
 import cs3500.pa04.json.Message.SetupJsonRequest;
 import cs3500.pa04.json.Message.SuccessfulHitsJson;
-import cs3500.pa04.json.Message.TakeShotsJson;
 import cs3500.pa04.json.Message.TakeShotsJsonReq;
 import cs3500.pa04.json.Objects.CoordJson;
-import cs3500.pa04.json.Objects.CoordinatesJson;
-import cs3500.pa04.json.Objects.FleetJson;
-import cs3500.pa04.json.Objects.ShipJson;
 import java.io.ByteArrayOutputStream;
-import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -77,16 +65,10 @@ public class ProxyControllerTest {
     assertTrue(recordArray.size() > 0);
     assertEquals(recordArray.get(0).toString(),
         "{\"method-name\":\"join\",\"arguments\":{\"name\":\"LalCelik\",\"game-type\":\"SINGLE\"}}");
-   // responseToClass(JoinJson.class); sd
   }
 
   @Test
   public void testSetup() {
-    ShipJson[] arrayShipJson = new ShipJson[4];
-    arrayShipJson[0] = new ShipJson(new CoordJson(0,0), 3,  ShipDirection.VERTICAL);
-    arrayShipJson[1] = new ShipJson(new CoordJson(0,1), 4,  ShipDirection.VERTICAL);
-    arrayShipJson[2] = new ShipJson(new CoordJson(0,2), 5,  ShipDirection.VERTICAL);
-    arrayShipJson[3] = new ShipJson(new CoordJson(0,3), 6,  ShipDirection.VERTICAL);
 
     Map<ShipType, Integer> map = new HashMap<>();
     map.put(ShipType.BATTLESHIP, 1);
@@ -113,14 +95,11 @@ public class ProxyControllerTest {
 
     this.controller.play();
 
-    String strOutput = "{\"method-name\":\"setup\",\"arguments\":{\"height\":7,\"width\":7,\"fleet-spec\"" +
-        ":{\"BATTLESHIP\":1,\"CARRIER\":1,\"DESTROYER\":1,\"SUBMARINE\":1}}}";
-
     assertTrue(recordArray.size() > 0);
-    assertTrue(strOutput.contains("BATTLESHIP\":1"));
-    assertTrue(strOutput.contains("CARRIER\":1"));
-    assertTrue(strOutput.contains("DESTROYER\":1"));
-    assertTrue(strOutput.contains("SUBMARINE\":1"));
+    assertTrue(recordArray.get(0).toString().contains("BATTLESHIP\":1"));
+    assertTrue(recordArray.get(0).toString().contains("CARRIER\":1"));
+    assertTrue(recordArray.get(0).toString().contains("DESTROYER\":1"));
+    assertTrue(recordArray.get(0).toString().contains("SUBMARINE\":1"));
   }
 
   @Test
@@ -148,7 +127,6 @@ public class ProxyControllerTest {
 
     ReportDamageJsonReq coordinatesJson = new ReportDamageJsonReq(coordJsons);
 
-    //ReportDamageJson setupJsonReq = new ReportDamageJson(coordinatesJson);
     JsonNode jsonSeril = JsonUtils.serializeRecord(coordinatesJson);
     MessageJson message1 = new MessageJson("report-damage", jsonSeril);
     EndGameJson endGameJson = new EndGameJson(GameResult.LOSE, "You lost!");
@@ -219,7 +197,6 @@ public class ProxyControllerTest {
 
     assertTrue(recordArray.size() > 0);
     assertEquals(recordArray.get(0).toString(), str);
-    // responseToClass(JoinJson.class);
   }
 
   @Test
@@ -227,7 +204,6 @@ public class ProxyControllerTest {
 
     SuccessfulHitsJson coordinatesJson = new SuccessfulHitsJson();
 
-    //ReportDamageJson setupJsonReq = new ReportDamageJson(coordinatesJson);
     JsonNode jsonSeril = JsonUtils.serializeRecord(coordinatesJson);
     MessageJson message1 = new MessageJson("successful-hits", jsonSeril);
 
@@ -246,29 +222,26 @@ public class ProxyControllerTest {
 
     String str = "{\"method-name\":\"successful-hits\",\"arguments\":{}}";
     assertEquals(str, recordArray.get(0).toString());
-    // responseToClass(JoinJson.class);
   }
 
+  @Test
+  public void testEndGame() {
+    EndGameJson endGameJson = new EndGameJson(GameResult.LOSE, "You lost!");
+    JsonNode endGameSeril = JsonUtils.serializeRecord(endGameJson);
+    MessageJson message = new MessageJson("end-game", endGameSeril);
 
+    ArrayList<MessageJson> recordArray = new ArrayList<>();
+    recordArray.add(message);
 
+    socket = new Mocket(this.testLog, recordArray);
+    this.controller = new ProxyController(socket);
 
-  private <T> void responseToClass(@SuppressWarnings("SameParameterValue") Class<T> classRef) {
-    try {
-      JsonParser jsonParser = new ObjectMapper().createParser(logToString());
-      jsonParser.readValueAs(classRef);
-      socket.close();
-    } catch (IOException e) {
-      fail();
-    }
+    this.controller.play();
+
+    assertEquals("{\"method-name\":\"end-game\",\"arguments\":{\"result\":\"LOSE\",\"reason\":\"You lost!\"}}", recordArray.get(0).toString());
   }
 
   private String logToString() {
     return testLog.toString(StandardCharsets.UTF_8);
   }
-
-  private JsonNode createSampleMessage(String messageName, Record messageObject) {
-    MessageJson messageJson = new MessageJson(messageName, JsonUtils.serializeRecord(messageObject));
-    return JsonUtils.serializeRecord(messageJson);
-  }
-
 }

@@ -4,16 +4,27 @@ import java.util.ArrayList;
 import java.util.Random;
 
 /**
- * Generates random board
+ * Generates a random ship placement on a game board.
  */
 public class RandomShipGen {
-  ArrayList<Coord> coordsChecked = new ArrayList<>();
-  Random rand;
+  private final Random rand;
 
+  /**
+   * Instantiates a new random ship placement
+   *
+   * @param rand the random
+   */
   RandomShipGen(Random rand) {
     this.rand = rand;
   }
 
+  /**
+   * Gets random ship.
+   *
+   * @param board    the board
+   * @param shipType the ship type
+   * @return the random ship
+   */
   public Ship getRandomShip(GameBoard board, ShipType shipType) {
 
     ArrayList<Coord> arrayCoordThisShip = new ArrayList<>();
@@ -22,26 +33,20 @@ public class RandomShipGen {
     int randHeight2 = rand.nextInt(board.getHeight());
     int randWidth2 = rand.nextInt(board.getWidth());
 
-    //switched height and width
     Coord initalCoord = board.getGameBoard()[randHeight2][randWidth2];
 
-    //switched height and width it used to be [width][height]
-    while (!isFreeOneCoord(initalCoord, board, shipType)) { //&& !(coordsChecked.contains(initalCoord))) {
+    while (!isFreeOneCoord(initalCoord, board, shipType)) {
       randWidth2 = rand.nextInt(board.getWidth());
       randHeight2 = rand.nextInt(board.getHeight());
       initalCoord = board.getGameBoard()[randHeight2][randWidth2];
     }
 
      if(canGoRight(initalCoord, board, shipType)) {
-      // List<Coord> cord = goRightCoord(initalCoord, board, shipType);
       ArrayList<Coord> cord = goRightCoord(initalCoord, board, shipType);
-      coordsChecked.addAll(cord);
       newShip = new Ship( shipType, cord);
-      //newShip.changeCoordTo(cord);
 
      } else if(canGoDown(initalCoord, board, shipType)) {
       ArrayList<Coord> cord = goDownCoord(initalCoord, board, shipType);
-      coordsChecked.addAll(cord);
       newShip = new Ship( shipType, cord);
     }
     return newShip;
@@ -61,7 +66,6 @@ public class RandomShipGen {
    * @param coord this coord
    *
    */
-
   private boolean isFreeOneCoord(Coord coord, GameBoard board, ShipType shipType) {
     return !coord.getContainsShip()
         && (canGoDown(coord, board, shipType)
@@ -133,7 +137,6 @@ public class RandomShipGen {
    * @return list of coordinates
    *
    */
-  //y x
   private ArrayList<Coord> goRightCoord(Coord firstCoord, GameBoard board, ShipType shipType) {
 
     ArrayList<Coord> listCoord = new ArrayList<>();

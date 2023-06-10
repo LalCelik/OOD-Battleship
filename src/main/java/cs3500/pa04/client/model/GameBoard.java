@@ -24,10 +24,14 @@ public class GameBoard {
         gameBoard[y][x] = new Coord(x, y);
       }
     }
-
     this.ships = ships;
   }
 
+  /**
+   * Finds all coordinates of all ships on this board.
+   *
+   * @return a list of all the coordinates in all of this board's ships
+   */
   public ArrayList<Coord> shipCoords() {
     ArrayList<Coord> shipCoords = new ArrayList<>();
     for (Ship s : this.ships) {
@@ -110,6 +114,8 @@ public class GameBoard {
 
   /**
    * Counts how many coordinates on this game board that haven't been visited.
+   *
+   * @return the int
    */
   public int emptyCoords() {
     int empty = 0;
@@ -124,19 +130,20 @@ public class GameBoard {
   }
 
   /**
-   Gets height*
-   @return height
+   * Gets height*
+   *
+   * @return height height
    */
   public int getHeight() {
-
     return gameBoard.length;
   }
+
   /**
-   Gets width*
-   @return width
+   * Gets width*
+   *
+   * @return width width
    */
   public int getWidth() {
-
     return gameBoard[0].length;
   }
 }
