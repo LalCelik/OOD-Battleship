@@ -25,6 +25,7 @@ import cs3500.pa04.json.Message.ReportDamageJson;
 import cs3500.pa04.json.Message.ReportDamageJsonReq;
 import cs3500.pa04.json.Message.SetupJson;
 import cs3500.pa04.json.Message.SetupJsonRequest;
+import cs3500.pa04.json.Message.SuccessfulHitsJson;
 import cs3500.pa04.json.Message.TakeShotsJson;
 import cs3500.pa04.json.Message.TakeShotsJsonReq;
 import cs3500.pa04.json.Objects.CoordJson;
@@ -218,6 +219,33 @@ public class ProxyControllerTest {
 
     assertTrue(recordArray.size() > 0);
     assertEquals(recordArray.get(0).toString(), str);
+    // responseToClass(JoinJson.class);
+  }
+
+  @Test
+  public void testSuccessfulHits() {
+
+    SuccessfulHitsJson coordinatesJson = new SuccessfulHitsJson();
+
+    //ReportDamageJson setupJsonReq = new ReportDamageJson(coordinatesJson);
+    JsonNode jsonSeril = JsonUtils.serializeRecord(coordinatesJson);
+    MessageJson message1 = new MessageJson("successful-hits", jsonSeril);
+
+    EndGameJson endGameJson = new EndGameJson(GameResult.LOSE, "You lost!");
+    JsonNode endGameSeril = JsonUtils.serializeRecord(endGameJson);
+    MessageJson message2 = new MessageJson("end-game", endGameSeril);
+
+    ArrayList<MessageJson> recordArray = new ArrayList<>();
+    recordArray.add(message1);
+    recordArray.add(message2);
+
+    socket = new Mocket(this.testLog, recordArray);
+    this.controller = new ProxyController(socket);
+
+    this.controller.play();
+
+    String str = "{\"method-name\":\"successful-hits\",\"arguments\":{}}";
+    assertEquals(str, recordArray.get(0).toString());
     // responseToClass(JoinJson.class);
   }
 
