@@ -25,7 +25,7 @@ public class Coord {
   /**
    * Changes this coordinate to be visited by the opposing player.
    */
-  void hit() {
+  public void hit() {
     this.isVisited = true;
   }
 

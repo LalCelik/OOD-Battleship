@@ -1,5 +1,7 @@
 package cs3500.pa04.controller;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import cs3500.pa04.json.Message.MessageJson;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -20,14 +22,15 @@ public class Mocket extends Socket {
    * @param testLog what the server has received from the client
    * @param toSend what the server will send to the client
    */
-  public Mocket(ByteArrayOutputStream testLog, List<String> toSend) {
+  public Mocket(ByteArrayOutputStream testLog, List<MessageJson> toSend) {
     this.testLog = testLog;
 
     // Set up the list of inputs as separate messages of JSON for the ProxyDealer to handle
     StringWriter stringWriter = new StringWriter();
     PrintWriter printWriter = new PrintWriter(stringWriter);
-    for (String message : toSend) {
-      printWriter.println(message);
+
+    for (MessageJson record : toSend) {
+      printWriter.println(record.toString());
     }
     this.testInputs = new ByteArrayInputStream(stringWriter.toString().getBytes());
   }

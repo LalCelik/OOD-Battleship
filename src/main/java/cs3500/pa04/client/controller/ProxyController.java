@@ -18,6 +18,7 @@ import cs3500.pa04.json.Message.JsonUtils;
 import cs3500.pa04.json.Message.MessageJson;
 import cs3500.pa04.json.Message.ReportDamageJson;
 import cs3500.pa04.json.Message.SetupJson;
+import cs3500.pa04.json.Message.SetupJsonRequest;
 import cs3500.pa04.json.Message.SuccessfulHitsJson;
 import cs3500.pa04.json.Message.TakeShotsJson;
 import cs3500.pa04.json.Objects.CoordJson;
@@ -53,6 +54,22 @@ public class ProxyController implements BattleSalvoController {
    */
   public ProxyController(Socket server) {
     this.server = server;
+    try {
+      this.in = server.getInputStream();
+    } catch (IOException e) {
+      throw new RuntimeException(e);
+    }
+    try {
+      this.out = new PrintStream(server.getOutputStream());
+    } catch (IOException e) {
+      throw new RuntimeException(e);
+    }
+  }
+
+  public ProxyController(Socket server, AiPlayer player, AiData data) {
+    this.server = server;
+    this.player = player;
+    this.data = data;
     try {
       this.in = server.getInputStream();
     } catch (IOException e) {
@@ -117,7 +134,6 @@ public class ProxyController implements BattleSalvoController {
    * the corresponding method with the message arguments
    */
   private void handleJoin(JsonNode arguments) {
-    //okay if this is hard coded
     JoinJson joinJson = new JoinJson("LalCelik", GameType.SINGLE);
     JsonNode jsonResponse = JsonUtils.serializeRecord(joinJson);
 
@@ -133,8 +149,15 @@ public class ProxyController implements BattleSalvoController {
   //ends game after setup
   private void handleSetup(JsonNode arguments) {
 
+    //SetupJsonRequest setupJson = mapper.convertValue(arguments, SetupJsonRequest.class);
+    //JsonNode setupJ = arguments.get("width");
+
     JsonNode widthJson = arguments.get("width");
     int width = mapper.convertValue(widthJson, Integer.class);
+    //deseralize to SetupJson
+    //grab it from there
+
+    //int width = arguments.;
     System.out.println("width of json: " + width);
 
     JsonNode heightJson = arguments.get("height");
@@ -242,12 +265,6 @@ public class ProxyController implements BattleSalvoController {
 
     List<CoordJson> newCoordJsList = Arrays.stream(coordList).toList();
     List<Coord> shots = new ArrayList<>();
-    /*
-    for (CoordJson coordJson : newCoordJsList) { // converts to Coord
-      Coord c = new Coord(coordJson.xcoord(), coordJson.ycoord());
-      shots.add(c);
-    }
-    */
 
     for(int i = 0; i < coordList.length; i++) {
       CoordJson coordJson = coordList[i];

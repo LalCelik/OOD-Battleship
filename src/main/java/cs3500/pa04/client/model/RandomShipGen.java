@@ -1,22 +1,20 @@
 package cs3500.pa04.client.model;
 
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
 import java.util.Random;
 
 /**
  * Generates random board
  */
-public class RandomBoardGen {
+public class RandomShipGen {
   ArrayList<Coord> coordsChecked = new ArrayList<>();
   Random rand;
 
-  RandomBoardGen(Random rand) {
+  RandomShipGen(Random rand) {
     this.rand = rand;
   }
 
-  public Ship getRandomCoordFirst(GameBoard board, ShipType shipType) {
+  public Ship getRandomShip(GameBoard board, ShipType shipType) {
 
     ArrayList<Coord> arrayCoordThisShip = new ArrayList<>();
     Ship newShip = new Ship(shipType, arrayCoordThisShip);
@@ -81,7 +79,7 @@ public class RandomBoardGen {
    * @param shipType the type of ship
    *
    */
-  public boolean canGoDown(Coord firstCoord, GameBoard board, ShipType shipType) {
+  private boolean canGoDown(Coord firstCoord, GameBoard board, ShipType shipType) {
     boolean canGo = true;
     for (int i = 0; i < shipType.getLength() && canGo; i++) {
       if(firstCoord.getY() + i < board.getHeight()) {
@@ -106,7 +104,7 @@ public class RandomBoardGen {
    * @param shipType the type of ship
    *
    */
-  public boolean canGoRight(Coord firstCoord, GameBoard board, ShipType shipType) {
+  private boolean canGoRight(Coord firstCoord, GameBoard board, ShipType shipType) {
     boolean canGo = true;
     for (int i = 0; i < shipType.getLength() && canGo; i++) {
       //maybe add - 1
