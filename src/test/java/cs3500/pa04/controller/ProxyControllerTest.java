@@ -77,7 +77,7 @@ public class ProxyControllerTest {
     assertTrue(recordArray.size() > 0);
     assertEquals(recordArray.get(0).toString(),
         "{\"method-name\":\"join\",\"arguments\":{\"name\":\"LalCelik\",\"game-type\":\"SINGLE\"}}");
-   // responseToClass(JoinJson.class);
+   // responseToClass(JoinJson.class); sd
   }
 
   @Test
