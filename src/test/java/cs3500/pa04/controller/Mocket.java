@@ -22,15 +22,14 @@ public class Mocket extends Socket {
    * @param testLog what the server has received from the client
    * @param toSend what the server will send to the client
    */
-  public Mocket(ByteArrayOutputStream testLog, List<MessageJson> toSend) {
+  public Mocket(ByteArrayOutputStream testLog, List<String> toSend) {
     this.testLog = testLog;
 
     // Set up the list of inputs as separate messages of JSON for the ProxyDealer to handle
     StringWriter stringWriter = new StringWriter();
     PrintWriter printWriter = new PrintWriter(stringWriter);
-
-    for (MessageJson record : toSend) {
-      printWriter.println(record.toString());
+    for (String message : toSend) {
+      printWriter.println(message);
     }
     this.testInputs = new ByteArrayInputStream(stringWriter.toString().getBytes());
   }

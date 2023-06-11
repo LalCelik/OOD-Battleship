@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.lang.reflect.Array;
+import java.util.NoSuchElementException;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -20,6 +21,13 @@ class DriverTest {
   public void testMain() {
     String[] args = {"hi", "hi"};
     assertThrows(IllegalArgumentException.class,
+        () -> main(args));
+  }
+
+  @Test
+  public void testServerFail() {
+    String[] args = {"hi", "2"};
+    assertThrows(RuntimeException.class,
         () -> main(args));
   }
 }

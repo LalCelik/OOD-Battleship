@@ -33,6 +33,11 @@ public class AiPlayer implements Player {
     this.rand = new Random();
   }
 
+  public AiPlayer(int seed) {
+    this.data = new AiData(new GameBoard(6, 6, new ArrayList<>()), new ArrayList<>(), seed);
+    this.rand = new Random((seed));
+  }
+
   /**
    * Instantiates a new AiData given a Random.
    *
@@ -152,5 +157,15 @@ public class AiPlayer implements Player {
   @Override
   public void endGame(GameResult result, String reason) {
     //NA
+  }
+
+  /**
+   * Retrieves the data belonging to this player.
+   * Only used in the ProxyController class for the sake of testing.
+   *
+   * @return the data belonging to this player
+   */
+  public AiData getData() {
+    return this.data;
   }
 }
