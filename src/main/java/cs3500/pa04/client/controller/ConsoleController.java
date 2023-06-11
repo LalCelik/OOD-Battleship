@@ -1,6 +1,5 @@
 package cs3500.pa04.client.controller;
 
-import cs3500.pa04.client.controller.BattleSalvoController;
 import cs3500.pa04.client.model.AiData;
 import cs3500.pa04.client.model.AiPlayer;
 import cs3500.pa04.client.model.Coord;
