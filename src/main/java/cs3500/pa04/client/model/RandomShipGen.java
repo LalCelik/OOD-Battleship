@@ -26,7 +26,6 @@ public class RandomShipGen {
    * @return the random ship
    */
   public Ship getRandomShip(GameBoard board, ShipType shipType) {
-
     ArrayList<Coord> arrayCoordThisShip = new ArrayList<>();
     Ship newShip = new Ship(shipType, arrayCoordThisShip);
 
@@ -41,13 +40,13 @@ public class RandomShipGen {
       initalCoord = board.getGameBoard()[randHeight2][randWidth2];
     }
 
-     if(canGoRight(initalCoord, board, shipType)) {
+    if (canGoRight(initalCoord, board, shipType)) {
       ArrayList<Coord> cord = goRightCoord(initalCoord, board, shipType);
-      newShip = new Ship( shipType, cord);
+      newShip = new Ship(shipType, cord);
 
-     } else if(canGoDown(initalCoord, board, shipType)) {
+    } else if (canGoDown(initalCoord, board, shipType)) {
       ArrayList<Coord> cord = goDownCoord(initalCoord, board, shipType);
-      newShip = new Ship( shipType, cord);
+      newShip = new Ship(shipType, cord);
     }
     return newShip;
   }
@@ -86,7 +85,7 @@ public class RandomShipGen {
   private boolean canGoDown(Coord firstCoord, GameBoard board, ShipType shipType) {
     boolean canGo = true;
     for (int i = 0; i < shipType.getLength() && canGo; i++) {
-      if(firstCoord.getY() + i < board.getHeight()) {
+      if (firstCoord.getY() + i < board.getHeight()) {
         Coord thisCoord = board.getGameBoard()[firstCoord.getY() + i][firstCoord.getX()];
 
         canGo = !thisCoord.getContainsShip();
@@ -111,8 +110,7 @@ public class RandomShipGen {
   private boolean canGoRight(Coord firstCoord, GameBoard board, ShipType shipType) {
     boolean canGo = true;
     for (int i = 0; i < shipType.getLength() && canGo; i++) {
-      //maybe add - 1
-      if(firstCoord.getX() + i < board.getWidth()) {
+      if (firstCoord.getX() + i < board.getWidth()) {
         Coord thisCoord = board.getGameBoard()[firstCoord.getY()][firstCoord.getX() + i];
         if (thisCoord.getContainsShip()) {
           canGo = false;
@@ -161,7 +159,7 @@ public class RandomShipGen {
    *
    * @return list of coordinates
    */
-  private ArrayList<Coord> goDownCoord(Coord firstCoord, GameBoard board,ShipType shipType) {
+  private ArrayList<Coord> goDownCoord(Coord firstCoord, GameBoard board, ShipType shipType) {
     ArrayList<Coord> listCoord = new ArrayList<>();
     for (int i = 0; i < shipType.getLength(); i++) {
 

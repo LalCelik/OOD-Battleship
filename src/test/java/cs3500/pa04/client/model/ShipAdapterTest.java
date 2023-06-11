@@ -2,8 +2,8 @@ package cs3500.pa04.client.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import cs3500.pa04.json.Objects.CoordJson;
-import cs3500.pa04.json.Objects.ShipJson;
+import cs3500.pa04.json.objects.CoordJson;
+import cs3500.pa04.json.objects.ShipJson;
 import java.util.ArrayList;
 import java.util.Arrays;
 import org.junit.jupiter.api.BeforeEach;

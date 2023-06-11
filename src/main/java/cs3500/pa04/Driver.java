@@ -27,7 +27,7 @@ public class Driver {
       ConsoleController c = new ConsoleController(new InputStreamReader(System.in), System.out);
       c.play();
     } else if (args.length == 2) {
-        Driver.runClient(args[0], Integer.parseInt(args[1]));
+      Driver.runClient(args[0], Integer.parseInt(args[1]));
     }
   }
 

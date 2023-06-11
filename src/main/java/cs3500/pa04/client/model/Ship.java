@@ -18,7 +18,7 @@ public class Ship {
   public Ship(ShipType type, ArrayList<Coord> coordinates) {
     this.type = type;
     this.coordinates = coordinates;
-    for(Coord c : coordinates) {
+    for (Coord c : coordinates) {
       c.setContainsShip();
     }
   }

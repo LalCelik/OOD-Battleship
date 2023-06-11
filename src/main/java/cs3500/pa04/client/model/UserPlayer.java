@@ -71,28 +71,27 @@ public class UserPlayer implements Player {
     GameBoard board = new GameBoard(height, width, emptShips);
     List<Ship> newShip = new ArrayList<>();
 
-    int numOfCarrier = specifications.get(ShipType.CARRIER);
-    int numOfBattleShip = specifications.get(ShipType.BATTLESHIP);
-    int numOfDestroyer = specifications.get(ShipType.DESTROYER);
-    int numOfSubmarine = specifications.get(ShipType.SUBMARINE);
-
     RandomShipGen randBoard = new RandomShipGen(rand);
 
+    int numOfCarrier = specifications.get(ShipType.CARRIER);
     for (int i = 0; i < numOfCarrier; i++) {
       Ship thisShip = randBoard.getRandomShip(board, ShipType.CARRIER);
       newShip.add(thisShip);
     }
 
+    int numOfBattleShip = specifications.get(ShipType.BATTLESHIP);
     for (int i = 0; i < numOfBattleShip; i++) {
       Ship thisShip = randBoard.getRandomShip(board, ShipType.BATTLESHIP);
       newShip.add(thisShip);
     }
 
+    int numOfDestroyer = specifications.get(ShipType.DESTROYER);
     for (int i = 0; i < numOfDestroyer; i++) {
       Ship thisShip = randBoard.getRandomShip(board, ShipType.DESTROYER);
       newShip.add(thisShip);
     }
 
+    int numOfSubmarine = specifications.get(ShipType.SUBMARINE);
     for (int i = 0; i < numOfSubmarine; i++) {
       Ship thisShip = randBoard.getRandomShip(board, ShipType.SUBMARINE);
       newShip.add(thisShip);

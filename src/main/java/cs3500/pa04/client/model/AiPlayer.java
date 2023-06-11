@@ -71,41 +71,40 @@ public class AiPlayer implements Player {
    */
   @Override
   public List<Ship> setup(int height, int width, Map<ShipType, Integer> specifications) {
-      List<Ship> emptShips = new ArrayList<>();
+    List<Ship> emptShips = new ArrayList<>();
 
-      GameBoard board = new GameBoard(height, width, emptShips);
-      this.getData().setGameBoard(board);
+    GameBoard board = new GameBoard(height, width, emptShips);
+    this.getData().setGameBoard(board);
 
-      List<Ship> newShip = new ArrayList<>();
+    List<Ship> newShip = new ArrayList<>();
 
-      int numOfCarrier = specifications.get(ShipType.CARRIER);
-      int numOfBattleShip = specifications.get(ShipType.BATTLESHIP);
-      int numOfDestroyer = specifications.get(ShipType.DESTROYER);
-      int numOfSubmarine = specifications.get(ShipType.SUBMARINE);
+    RandomShipGen randBoard = new RandomShipGen(rand);
 
-      RandomShipGen randBoard = new RandomShipGen(rand);
-
-      for(int i = 0; i < numOfCarrier; i++) {
-        Ship thisShip = randBoard.getRandomShip(board, ShipType.CARRIER);
-        newShip.add(thisShip);
-      }
-
-      for(int i = 0; i < numOfBattleShip; i++) {
-        Ship thisShip = randBoard.getRandomShip(board, ShipType.BATTLESHIP);
-        newShip.add(thisShip);
-      }
-
-      for(int i = 0; i < numOfDestroyer; i++) {
-        Ship thisShip = randBoard.getRandomShip(board, ShipType.DESTROYER);
-        newShip.add(thisShip);
-      }
-
-      for(int i = 0; i < numOfSubmarine; i++) {
-        Ship thisShip = randBoard.getRandomShip(board, ShipType.SUBMARINE);
-        newShip.add(thisShip);
-      }
-      return newShip;
+    int numOfCarrier = specifications.get(ShipType.CARRIER);
+    for (int i = 0; i < numOfCarrier; i++) {
+      Ship thisShip = randBoard.getRandomShip(board, ShipType.CARRIER);
+      newShip.add(thisShip);
     }
+
+    int numOfBattleShip = specifications.get(ShipType.BATTLESHIP);
+    for (int i = 0; i < numOfBattleShip; i++) {
+      Ship thisShip = randBoard.getRandomShip(board, ShipType.BATTLESHIP);
+      newShip.add(thisShip);
+    }
+
+    int numOfDestroyer = specifications.get(ShipType.DESTROYER);
+    for (int i = 0; i < numOfDestroyer; i++) {
+      Ship thisShip = randBoard.getRandomShip(board, ShipType.DESTROYER);
+      newShip.add(thisShip);
+    }
+
+    int numOfSubmarine = specifications.get(ShipType.SUBMARINE);
+    for (int i = 0; i < numOfSubmarine; i++) {
+      Ship thisShip = randBoard.getRandomShip(board, ShipType.SUBMARINE);
+      newShip.add(thisShip);
+    }
+    return newShip;
+  }
 
   /**
    * Returns this player's shots on the opponent's board. The number of shots returned should
@@ -129,8 +128,8 @@ public class AiPlayer implements Player {
   public List<Coord> reportDamage(List<Coord> opponentShotsOnBoard) {
     List<Coord> hits = new ArrayList<>();
 
-    for(Coord c : opponentShotsOnBoard) {
-      if(this.data.getBoard().shipCoords().contains(c)) {
+    for (Coord c : opponentShotsOnBoard) {
+      if (this.data.getBoard().shipCoords().contains(c)) {
         hits.add(c);
       }
     }

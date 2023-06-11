@@ -1,7 +1,7 @@
 package cs3500.pa04.client.model;
 
-import cs3500.pa04.json.Objects.CoordJson;
-import cs3500.pa04.json.Objects.ShipJson;
+import cs3500.pa04.json.objects.CoordJson;
+import cs3500.pa04.json.objects.ShipJson;
 import java.util.ArrayList;
 
 /**

@@ -45,8 +45,7 @@ public class Coord {
    * Hashcode for this Coord
    */
   @Override
-  public int hashCode()
-  {
+  public int hashCode() {
     return this.xcoord * 300 + this.ycoord * 100;
   }
 

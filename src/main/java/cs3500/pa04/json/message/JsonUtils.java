@@ -1,4 +1,4 @@
-package cs3500.pa04.json.Message;
+package cs3500.pa04.json.message;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

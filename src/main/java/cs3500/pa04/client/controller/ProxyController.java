@@ -10,15 +10,15 @@ import cs3500.pa04.client.model.GameType;
 import cs3500.pa04.client.model.Ship;
 import cs3500.pa04.client.model.ShipAdapter;
 import cs3500.pa04.client.model.ShipType;
-import cs3500.pa04.json.Message.JoinJson;
-import cs3500.pa04.json.Message.JsonUtils;
-import cs3500.pa04.json.Message.MessageJson;
-import cs3500.pa04.json.Message.SetupJson;
-import cs3500.pa04.json.Message.SuccessfulHitsJson;
-import cs3500.pa04.json.Objects.CoordJson;
-import cs3500.pa04.json.Objects.CoordinatesJson;
-import cs3500.pa04.json.Objects.FleetJson;
-import cs3500.pa04.json.Objects.ShipJson;
+import cs3500.pa04.json.message.JoinJson;
+import cs3500.pa04.json.message.JsonUtils;
+import cs3500.pa04.json.message.MessageJson;
+import cs3500.pa04.json.message.SetupJson;
+import cs3500.pa04.json.message.SuccessfulHitsJson;
+import cs3500.pa04.json.objects.CoordJson;
+import cs3500.pa04.json.objects.CoordinatesJson;
+import cs3500.pa04.json.objects.FleetJson;
+import cs3500.pa04.json.objects.ShipJson;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintStream;
@@ -89,7 +89,7 @@ public class ProxyController implements BattleSalvoController {
       while (!this.server.isClosed()) {
         MessageJson message = parser.readValueAs(MessageJson.class);
         String str = delegateMessage(message);
-        if(str.equals("end-game")) {
+        if (str.equals("end-game")) {
           this.server.close();
         }
       }
@@ -157,9 +157,7 @@ public class ProxyController implements BattleSalvoController {
 
     FleetJson fleetJson = new FleetJson(shipArray(listShips));
 
-    SetupJson setupJson = new SetupJson(fleetJson);
-
-    JsonNode jsonResponse = JsonUtils.serializeRecord(setupJson);
+    JsonNode jsonResponse = JsonUtils.serializeRecord(fleetJson);
 
     MessageJson message = new MessageJson("setup", jsonResponse);
 
@@ -177,7 +175,7 @@ public class ProxyController implements BattleSalvoController {
    */
   public ShipJson[] shipArray(List<Ship> listShips) {
     ShipJson[] shipArray = new ShipJson[this.player.getData().getBoard().getShips().size()];
-    for(int i = 0; i < shipArray.length; i++) {
+    for (int i = 0; i < shipArray.length; i++) {
       Ship s = listShips.get(i);
       ShipAdapter shipAdapter = new ShipAdapter(s);
       ShipJson shipJson = shipAdapter.convertToShipJson();
@@ -287,9 +285,6 @@ public class ProxyController implements BattleSalvoController {
    * player's EndGame response.
    */
   private void handleEndGame(JsonNode arguments) {
-    JsonNode result = arguments.get("result");
-    JsonNode reason = arguments.get("reason");
-
     JsonNode jsonResponse = JsonNodeFactory.instance.objectNode();
 
     MessageJson message = new MessageJson("end-game", jsonResponse);
