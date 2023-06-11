@@ -1,4 +1,4 @@
-# PA04 CHANGELOG
+# PA04 CHANGE LOG
 - Added the ProxyController class that implements the BattleSalvoController interface to handle interaction with the server
 - Changed the Coord constructor to only take in ints x and y as parameters for easier conversion with the CoordJson object
 - Added the ShipAdapter class to convert a Ship object to a ShipJson object
