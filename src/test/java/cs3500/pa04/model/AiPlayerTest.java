@@ -1,7 +1,13 @@
-package cs3500.pa04.client.model;
+package cs3500.pa04.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import cs3500.pa04.client.model.AiData;
+import cs3500.pa04.client.model.AiPlayer;
+import cs3500.pa04.client.model.Coord;
+import cs3500.pa04.client.model.GameBoard;
+import cs3500.pa04.client.model.Ship;
+import cs3500.pa04.client.model.ShipType;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -61,5 +67,4 @@ class AiPlayerTest {
             new Coord(4, 4),
             new Coord(2, 6)))).size());
   }
-
 }

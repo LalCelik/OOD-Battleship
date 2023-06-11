@@ -1,9 +1,12 @@
-package cs3500.pa04.client.model;
+package cs3500.pa04.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import cs3500.pa04.client.model.Coord;
+import cs3500.pa04.client.model.Ship;
+import cs3500.pa04.client.model.ShipType;
 import java.util.ArrayList;
 import java.util.Arrays;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,7 +16,6 @@ import org.junit.jupiter.api.Test;
  * Test the Ship class.
  */
 class ShipTest {
-
   private Ship ship;
 
   /**

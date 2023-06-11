@@ -1,7 +1,12 @@
-package cs3500.pa04.client.model;
+package cs3500.pa04.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import cs3500.pa04.client.model.Coord;
+import cs3500.pa04.client.model.Ship;
+import cs3500.pa04.client.model.ShipAdapter;
+import cs3500.pa04.client.model.ShipDirection;
+import cs3500.pa04.client.model.ShipType;
 import cs3500.pa04.json.objects.CoordJson;
 import cs3500.pa04.json.objects.ShipJson;
 import java.util.ArrayList;

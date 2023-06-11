@@ -1,14 +1,14 @@
-package cs3500.pa04.client.model;
+package cs3500.pa04.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import cs3500.pa04.client.model.ShipType;
 import org.junit.jupiter.api.Test;
 
 /**
  * Test ShipType enum.
  */
 class ShipTypeTest {
-
   private final ShipType carrier = ShipType.CARRIER;
   private final ShipType battleship = ShipType.BATTLESHIP;
   private final ShipType destroyer = ShipType.DESTROYER;

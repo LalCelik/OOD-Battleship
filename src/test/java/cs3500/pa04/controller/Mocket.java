@@ -17,8 +17,10 @@ public class Mocket extends Socket {
   private final ByteArrayOutputStream testLog;
 
   /**
+   * Instantiates a new Mocket.
+   *
    * @param testLog what the server has received from the client
-   * @param toSend what the server will send to the client
+   * @param toSend  what the server will send to the client
    */
   public Mocket(ByteArrayOutputStream testLog, List<String> toSend) {
     this.testLog = testLog;
@@ -32,11 +34,19 @@ public class Mocket extends Socket {
     this.testInputs = new ByteArrayInputStream(stringWriter.toString().getBytes());
   }
 
+  /**
+   *
+   * @return the input stream
+   */
   @Override
   public InputStream getInputStream() {
     return this.testInputs;
   }
 
+  /**
+   *
+   * @return the output stream
+   */
   @Override
   public OutputStream getOutputStream() {
     return this.testLog;

@@ -1,12 +1,8 @@
 package cs3500.pa04;
 
 import static cs3500.pa04.Driver.main;
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.lang.reflect.Array;
-import java.util.NoSuchElementException;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -24,6 +20,9 @@ class DriverTest {
         () -> main(args));
   }
 
+  /**
+   * Test when connecting to the server fails.
+   */
   @Test
   public void testServerFail() {
     String[] args = {"hi", "2"};

@@ -13,7 +13,6 @@ import cs3500.pa04.client.model.ShipType;
 import cs3500.pa04.json.message.JoinJson;
 import cs3500.pa04.json.message.JsonUtils;
 import cs3500.pa04.json.message.MessageJson;
-import cs3500.pa04.json.message.SetupJson;
 import cs3500.pa04.json.message.SuccessfulHitsJson;
 import cs3500.pa04.json.objects.CoordJson;
 import cs3500.pa04.json.objects.CoordinatesJson;
@@ -35,28 +34,8 @@ public class ProxyController implements BattleSalvoController {
   private final Socket server;
   private final InputStream in;
   private final PrintStream out;
-  private AiPlayer player;
+  private final AiPlayer player;
   private final ObjectMapper mapper = new ObjectMapper();
-
-  /**
-   * Instantiates a new Proxy controller.
-   *
-   * @param server the server
-   */
-  public ProxyController(Socket server) {
-    this.server = server;
-    try {
-      this.in = server.getInputStream();
-    } catch (IOException e) {
-      throw new RuntimeException(e);
-    }
-    try {
-      this.out = new PrintStream(server.getOutputStream());
-    } catch (IOException e) {
-      throw new RuntimeException(e);
-    }
-  }
-
 
   /**
    * Instantiates a new Proxy controller for testing.
@@ -117,7 +96,7 @@ public class ProxyController implements BattleSalvoController {
     } else if (name.equals("successful-hits")) {
       this.handleSuccess();
     } else if (name.equals("end-game")) {
-      this.handleEndGame(arguments);
+      this.handleEndGame();
     } else {
       throw new IllegalStateException("Invalid message name");
     }
@@ -234,7 +213,6 @@ public class ProxyController implements BattleSalvoController {
     this.out.println(finalMessage);
   }
 
-
   /**
    * Parses the given arguments as a ReportDamage message and returns the
    * player's ReportDamage response.
@@ -284,7 +262,7 @@ public class ProxyController implements BattleSalvoController {
    * Parses the given arguments as an Endgame message and returns the
    * player's EndGame response.
    */
-  private void handleEndGame(JsonNode arguments) {
+  private void handleEndGame() {
     JsonNode jsonResponse = JsonNodeFactory.instance.objectNode();
 
     MessageJson message = new MessageJson("end-game", jsonResponse);

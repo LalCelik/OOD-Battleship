@@ -1,4 +1,4 @@
-package cs3500.pa04.client.view;
+package cs3500.pa04.view;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -7,6 +7,7 @@ import cs3500.pa04.client.model.GameBoard;
 import cs3500.pa04.client.model.GameResult;
 import cs3500.pa04.client.model.Ship;
 import cs3500.pa04.client.model.ShipType;
+import cs3500.pa04.client.view.ConsoleViewer;
 import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.Arrays;
