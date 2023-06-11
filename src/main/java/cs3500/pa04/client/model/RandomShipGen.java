@@ -14,7 +14,7 @@ public class RandomShipGen {
    *
    * @param rand the random
    */
-  RandomShipGen(Random rand) {
+  public RandomShipGen(Random rand) {
     this.rand = rand;
   }
 

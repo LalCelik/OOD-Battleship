@@ -22,7 +22,8 @@ class ConsoleControllerTest {
   public void testGameWin() {
     int seed = 1;
     StringBuilder out = new StringBuilder();
-    String inString = "7 6\n"
+    String inString = "60 -1\n"
+        + "7 6\n"
         + "24 0 0 2\n"
         + "1 1 1 1\n"
         + "0 0\n0 1\n0 2\n0 3\n"

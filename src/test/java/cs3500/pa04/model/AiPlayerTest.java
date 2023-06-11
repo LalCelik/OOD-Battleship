@@ -11,9 +11,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * Test CompPlayer class.
+ * Test AiPlayer class.
  */
-class CompPlayerTest {
+class AiPlayerTest {
   private AiPlayer compPlayer;
   private Map<ShipType, Integer> map;
 
