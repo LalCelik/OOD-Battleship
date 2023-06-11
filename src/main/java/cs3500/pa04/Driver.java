@@ -2,9 +2,13 @@ package cs3500.pa04;
 
 import cs3500.pa04.client.controller.ConsoleController;
 import cs3500.pa04.client.controller.ProxyController;
+import cs3500.pa04.client.model.AiData;
+import cs3500.pa04.client.model.AiPlayer;
+import cs3500.pa04.client.model.GameBoard;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.Socket;
+import java.util.ArrayList;
 
 /**
  * This is the main driver of BattleSalvo.
@@ -37,7 +41,9 @@ public class Driver {
     } catch (IOException e) {
       throw new RuntimeException("Cannot connect to server");
     }
-    ProxyController proxyController = new ProxyController(server);
+    AiPlayer player = new AiPlayer(new AiData(new GameBoard(6, 6, new ArrayList<>()),
+        new ArrayList<>()));
+    ProxyController proxyController = new ProxyController(server, player);
     proxyController.play();
   }
 }

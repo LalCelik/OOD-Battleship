@@ -74,6 +74,8 @@ public class AiPlayer implements Player {
       List<Ship> emptShips = new ArrayList<>();
 
       GameBoard board = new GameBoard(height, width, emptShips);
+      this.getData().setGameBoard(board);
+
       List<Ship> newShip = new ArrayList<>();
 
       int numOfCarrier = specifications.get(ShipType.CARRIER);

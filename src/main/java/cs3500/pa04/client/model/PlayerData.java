@@ -7,7 +7,7 @@ import java.util.List;
  * Representation of a player's data.
  */
 public abstract class PlayerData {
-  private final GameBoard board;
+  private GameBoard board;
   private ArrayList<Coord> shots;
 
   /**
@@ -67,5 +67,14 @@ public abstract class PlayerData {
    */
   public void setShips(List<Ship> ships) {
     this.board.setShips(ships);
+  }
+
+  /**
+   * Sets this player's game board.
+   *
+   * @param board the game board
+   */
+  public void setGameBoard(GameBoard board) {
+    this.board = board;
   }
 }

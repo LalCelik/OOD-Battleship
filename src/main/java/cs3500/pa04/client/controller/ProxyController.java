@@ -4,10 +4,8 @@ import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
-import cs3500.pa04.client.model.AiData;
 import cs3500.pa04.client.model.AiPlayer;
 import cs3500.pa04.client.model.Coord;
-import cs3500.pa04.client.model.GameBoard;
 import cs3500.pa04.client.model.GameType;
 import cs3500.pa04.client.model.Ship;
 import cs3500.pa04.client.model.ShipAdapter;
@@ -15,6 +13,7 @@ import cs3500.pa04.client.model.ShipType;
 import cs3500.pa04.json.Message.JoinJson;
 import cs3500.pa04.json.Message.JsonUtils;
 import cs3500.pa04.json.Message.MessageJson;
+import cs3500.pa04.json.Message.SetupJson;
 import cs3500.pa04.json.Message.SuccessfulHitsJson;
 import cs3500.pa04.json.Objects.CoordJson;
 import cs3500.pa04.json.Objects.CoordinatesJson;
@@ -158,7 +157,9 @@ public class ProxyController implements BattleSalvoController {
 
     FleetJson fleetJson = new FleetJson(shipArray(listShips));
 
-    JsonNode jsonResponse = JsonUtils.serializeRecord(fleetJson);
+    SetupJson setupJson = new SetupJson(fleetJson);
+
+    JsonNode jsonResponse = JsonUtils.serializeRecord(setupJson);
 
     MessageJson message = new MessageJson("setup", jsonResponse);
 
