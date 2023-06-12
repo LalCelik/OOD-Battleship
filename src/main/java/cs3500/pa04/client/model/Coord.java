@@ -10,7 +10,7 @@ public class Coord {
   private boolean containsShip;
 
   /**
-   * Instantiates a new Coord.
+   * Instantiates a new Coordinate.
    *
    * @param x            the x
    * @param y            the y
@@ -25,8 +25,28 @@ public class Coord {
   /**
    * Changes this coordinate to be visited by the opposing player.
    */
-  void hit() {
+  public void hit() {
     this.isVisited = true;
+  }
+
+  /**
+   * Compares this Coord with the given object
+   */
+  @Override
+  public boolean equals(Object other) {
+    if (other instanceof Coord o) {
+      return o.getX() == this.getX() && o.getY() == this.getY();
+    } else {
+      throw new IllegalStateException("Cannot compare object because it is not a Coord");
+    }
+  }
+
+  /**
+   * Hashcode for this Coord
+   */
+  @Override
+  public int hashCode() {
+    return this.xcoord * 300 + this.ycoord * 100;
   }
 
   /**

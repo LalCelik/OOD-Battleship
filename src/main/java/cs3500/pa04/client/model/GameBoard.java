@@ -1,5 +1,6 @@
 package cs3500.pa04.client.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -23,8 +24,20 @@ public class GameBoard {
         gameBoard[y][x] = new Coord(x, y);
       }
     }
-
     this.ships = ships;
+  }
+
+  /**
+   * Finds all coordinates of all ships on this board.
+   *
+   * @return a list of all the coordinates in all of this board's ships
+   */
+  public ArrayList<Coord> shipCoords() {
+    ArrayList<Coord> shipCoords = new ArrayList<>();
+    for (Ship s : this.ships) {
+      shipCoords.addAll(s.getCoords());
+    }
+    return shipCoords;
   }
 
   /**
@@ -38,6 +51,7 @@ public class GameBoard {
       int x = hit.getX();
       int y = hit.getY();
       this.gameBoard[y][x].hit();
+
       for (Ship s : ships) {
         for (Coord c : s.getCoords()) {
           if (c.getX() == x && c.getY() == y) {
@@ -100,6 +114,8 @@ public class GameBoard {
 
   /**
    * Counts how many coordinates on this game board that haven't been visited.
+   *
+   * @return the int
    */
   public int emptyCoords() {
     int empty = 0;
@@ -114,19 +130,20 @@ public class GameBoard {
   }
 
   /**
-   Gets height*
-   @return height
+   * Gets height*
+   *
+   * @return height height
    */
   public int getHeight() {
-
     return gameBoard.length;
   }
+
   /**
-   Gets width*
-   @return width
+   * Gets width*
+   *
+   * @return width width
    */
   public int getWidth() {
-
     return gameBoard[0].length;
   }
 }

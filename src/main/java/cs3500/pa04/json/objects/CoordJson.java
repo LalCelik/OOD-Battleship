@@ -1,4 +1,4 @@
-package cs3500.pa04.json.Objects;
+package cs3500.pa04.json.objects;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

@@ -1,8 +1,6 @@
 package cs3500.pa04.client.model;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -11,13 +9,11 @@ import java.util.Random;
  * Representation of a player in BattleSalvo controlled artificially by the computer.
  */
 public class AiPlayer implements Player {
-
   private final Random rand;
   private final AiData data;
-  private RandomBoardGen randBoard;
 
   /**
-   * Instantiates a new CompPlayer.
+   * Instantiates a new AiPlayer.
    *
    * @param data the data of the player.
    * @param seed the seed of randomness for the placement of ships on the player's game board.
@@ -28,7 +24,7 @@ public class AiPlayer implements Player {
   }
 
   /**
-   * Instantiates a new CompPlayer.
+   * Instantiates a new AiPlayer.
    *
    * @param data the data
    */
@@ -37,8 +33,13 @@ public class AiPlayer implements Player {
     this.rand = new Random();
   }
 
+  public AiPlayer(int seed) {
+    this.data = new AiData(new GameBoard(6, 6, new ArrayList<>()), new ArrayList<>(), seed);
+    this.rand = new Random((seed));
+  }
+
   /**
-   * Instantiates a new CompData given a Random.
+   * Instantiates a new AiData given a Random.
    *
    * @param data the data
    * @param rand the randomness of the placement of the ships on the player's game board
@@ -70,7 +71,39 @@ public class AiPlayer implements Player {
    */
   @Override
   public List<Ship> setup(int height, int width, Map<ShipType, Integer> specifications) {
-    return randBoard.lalSetup(height, width, specifications);
+    List<Ship> emptShips = new ArrayList<>();
+
+    GameBoard board = new GameBoard(height, width, emptShips);
+    this.getData().setGameBoard(board);
+
+    List<Ship> newShip = new ArrayList<>();
+
+    RandomShipGen randBoard = new RandomShipGen(rand);
+
+    int numOfCarrier = specifications.get(ShipType.CARRIER);
+    for (int i = 0; i < numOfCarrier; i++) {
+      Ship thisShip = randBoard.getRandomShip(board, ShipType.CARRIER);
+      newShip.add(thisShip);
+    }
+
+    int numOfBattleShip = specifications.get(ShipType.BATTLESHIP);
+    for (int i = 0; i < numOfBattleShip; i++) {
+      Ship thisShip = randBoard.getRandomShip(board, ShipType.BATTLESHIP);
+      newShip.add(thisShip);
+    }
+
+    int numOfDestroyer = specifications.get(ShipType.DESTROYER);
+    for (int i = 0; i < numOfDestroyer; i++) {
+      Ship thisShip = randBoard.getRandomShip(board, ShipType.DESTROYER);
+      newShip.add(thisShip);
+    }
+
+    int numOfSubmarine = specifications.get(ShipType.SUBMARINE);
+    for (int i = 0; i < numOfSubmarine; i++) {
+      Ship thisShip = randBoard.getRandomShip(board, ShipType.SUBMARINE);
+      newShip.add(thisShip);
+    }
+    return newShip;
   }
 
   /**
@@ -81,7 +114,7 @@ public class AiPlayer implements Player {
    */
   @Override
   public List<Coord> takeShots() {
-    return data.getShots();
+    return this.data.getShots();
   }
 
   /**
@@ -94,16 +127,10 @@ public class AiPlayer implements Player {
   @Override
   public List<Coord> reportDamage(List<Coord> opponentShotsOnBoard) {
     List<Coord> hits = new ArrayList<>();
-    for (Coord coord : opponentShotsOnBoard) {
-      int y = coord.getY();
-      int x = coord.getX();
-      for (int i = 0; i < data.getBoard().getGameBoard().length; i++) {
-        for (int j = 0; x < data.getBoard().getGameBoard()[i].length; x++) {
-          if (y == data.getBoard().getGameBoard()[i][j].getY()
-              && x == data.getBoard().getGameBoard()[i][j].getX()) {
-            hits.add(data.getBoard().getGameBoard()[i][j]);
-          }
-        }
+
+    for (Coord c : opponentShotsOnBoard) {
+      if (this.data.getBoard().shipCoords().contains(c)) {
+        hits.add(c);
       }
     }
     return hits;
@@ -131,5 +158,15 @@ public class AiPlayer implements Player {
   @Override
   public void endGame(GameResult result, String reason) {
     //NA
+  }
+
+  /**
+   * Retrieves the data belonging to this player.
+   * Only used in the ProxyController class for the sake of testing.
+   *
+   * @return the data belonging to this player
+   */
+  public AiData getData() {
+    return this.data;
   }
 }

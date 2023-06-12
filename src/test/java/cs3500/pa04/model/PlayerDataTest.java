@@ -1,8 +1,15 @@
-package cs3500.pa04.client.model;
+package cs3500.pa04.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+import cs3500.pa04.client.model.AiData;
+import cs3500.pa04.client.model.Coord;
+import cs3500.pa04.client.model.GameBoard;
+import cs3500.pa04.client.model.PlayerData;
+import cs3500.pa04.client.model.Ship;
+import cs3500.pa04.client.model.ShipType;
+import cs3500.pa04.client.model.UserData;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;

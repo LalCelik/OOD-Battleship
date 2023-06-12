@@ -8,9 +8,10 @@ import java.util.Random;
  */
 public class AiData extends PlayerData {
   private final Random rand;
+  private final ArrayList<Coord> shotList = new ArrayList<>();
 
   /**
-   * Instantiates a new CompData.
+   * Instantiates a new AiData.
    *
    * @param board the player's board
    * @param shots the shots taken by the player
@@ -21,7 +22,7 @@ public class AiData extends PlayerData {
   }
 
   /**
-   * Instantiates a new CompData.
+   * Instantiates a new AiData.
    *
    * @param board the player's board
    * @param shots the shots taken by the player
@@ -33,7 +34,7 @@ public class AiData extends PlayerData {
   }
 
   /**
-   * Instantiates a new CompData given a Random.
+   * Instantiates a new AiData given a Random.
    *
    * @param board the player's board
    * @param shots the shots taken by the player
@@ -49,13 +50,28 @@ public class AiData extends PlayerData {
    *
    * @return the shots
    */
-  @Override
+
   public ArrayList<Coord> getShots() {
     ArrayList<Coord> coords = new ArrayList<>();
-    for (int i = 0; i < this.getBoard().activeShips(); i++) {
-      Coord c = new Coord(rand.nextInt(this.getBoard().getGameBoard()[0].length),
-          rand.nextInt(this.getBoard().getGameBoard().length));
-      coords.add(c);
+
+    int width = this.getBoard().getGameBoard()[0].length;
+    int length = this.getBoard().getGameBoard().length;
+    int activeShips = this.getBoard().activeShips();
+    int numShotsLeft = Math.min((width * length) - shotList.size(), activeShips);
+
+    for (int i = 0; i < numShotsLeft; i++) {
+      int x = rand.nextInt(width);
+      int y = rand.nextInt(length);
+      Coord initCoord = new Coord(x, y);
+
+      while (shotList.contains(initCoord)) {
+        x = rand.nextInt(this.getBoard().getGameBoard()[0].length);
+        y = rand.nextInt(this.getBoard().getGameBoard().length);
+        initCoord = new Coord(x, y);
+      }
+
+      shotList.add(initCoord);
+      coords.add(initCoord);
     }
     return coords;
   }

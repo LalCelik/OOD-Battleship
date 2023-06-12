@@ -1,8 +1,6 @@
 package cs3500.pa04.client.model;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -13,7 +11,6 @@ import java.util.Random;
 public class UserPlayer implements Player {
   private final Random rand;
   private final UserData data;
-  private RandomBoardGen randBoard;
 
   /**
    * Instantiates a new UserPlayer.
@@ -69,7 +66,37 @@ public class UserPlayer implements Player {
    */
   @Override
   public List<Ship> setup(int height, int width, Map<ShipType, Integer> specifications) {
-    return randBoard.lalSetup(height, width, specifications);
+    List<Ship> emptShips = new ArrayList<>();
+
+    GameBoard board = new GameBoard(height, width, emptShips);
+    List<Ship> newShip = new ArrayList<>();
+
+    RandomShipGen randBoard = new RandomShipGen(rand);
+
+    int numOfCarrier = specifications.get(ShipType.CARRIER);
+    for (int i = 0; i < numOfCarrier; i++) {
+      Ship thisShip = randBoard.getRandomShip(board, ShipType.CARRIER);
+      newShip.add(thisShip);
+    }
+
+    int numOfBattleShip = specifications.get(ShipType.BATTLESHIP);
+    for (int i = 0; i < numOfBattleShip; i++) {
+      Ship thisShip = randBoard.getRandomShip(board, ShipType.BATTLESHIP);
+      newShip.add(thisShip);
+    }
+
+    int numOfDestroyer = specifications.get(ShipType.DESTROYER);
+    for (int i = 0; i < numOfDestroyer; i++) {
+      Ship thisShip = randBoard.getRandomShip(board, ShipType.DESTROYER);
+      newShip.add(thisShip);
+    }
+
+    int numOfSubmarine = specifications.get(ShipType.SUBMARINE);
+    for (int i = 0; i < numOfSubmarine; i++) {
+      Ship thisShip = randBoard.getRandomShip(board, ShipType.SUBMARINE);
+      newShip.add(thisShip);
+    }
+    return newShip;
   }
 
   /**

@@ -17,9 +17,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * Test CompPlayer class.
+ * Test AiPlayer class.
  */
-class CompPlayerTest {
+class AiPlayerTest {
   private AiPlayer compPlayer;
   private Map<ShipType, Integer> map;
 
@@ -52,9 +52,10 @@ class CompPlayerTest {
   @Test
   public void testSetup() {
     List<Ship> ships = compPlayer.setup(8, 8, map);
-    assertEquals(2, ships.get(0).getCoords().get(2).getX());
+    assertEquals(4, ships.get(0).getCoords().get(2).getX());
+    assertEquals(4, ships.get(0).getCoords().get(2).getX());
     assertEquals(1, ships.get(1).getCoords().get(1).getX());
-    assertEquals(2, ships.get(2).getCoords().get(0).getX());
+    assertEquals(3, ships.get(2).getCoords().get(0).getX());
   }
 
   /**
@@ -62,10 +63,9 @@ class CompPlayerTest {
    */
   @Test
   public void testReportDamage() {
-    assertEquals(0,
+    assertEquals(1,
         compPlayer.reportDamage(new ArrayList<>(List.of(new Coord(2, 0),
             new Coord(4, 4),
             new Coord(2, 6)))).size());
   }
-
 }

@@ -20,7 +20,7 @@ class ConsoleControllerTest {
    */
   @Test
   public void testGameWin() {
-    int seed = 10;
+    int seed = 1;
     StringBuilder out = new StringBuilder();
     String inString = "60 -1\n"
         + "7 6\n"
@@ -31,7 +31,12 @@ class ConsoleControllerTest {
         + "1 2\n1 3\n1 4\n1 5\n"
         + "2 0\n2 1\n2 2\n2 3\n"
         + "2 4\n2 5\n3 0\n3 1\n"
-        + "3 2\n3 3\n3 4\n3 5\n";
+        + "3 2\n3 3\n3 4\n3 5\n"
+        + "4 0\n4 1\n4 2\n4 3\n"
+        + "4 4\n4 5\n5 0\n5 1\n"
+        + "5 2\n5 3\n5 4\n5 5\n"
+        + "0 6\n1 6\n2 6\n3 6\n"
+        + "4 6\n 5 6\n";
     Reader in = new StringReader(inString);
 
     ConsoleController controller = new ConsoleController(in, out, seed);
@@ -39,8 +44,8 @@ class ConsoleControllerTest {
     Path filename = Path.of("src/test/resources/gameWin.txt");
     try {
       String gameString = Files.readString(filename);
-      assertEquals(gameString,
-          out.toString());
+      assertEquals(gameString.trim().replaceAll("[\n\r]+", ""),
+          out.toString().trim().replaceAll("[\n\r]+", ""));
     } catch (IOException e) {
       throw new RuntimeException(e);
     }

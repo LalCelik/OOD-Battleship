@@ -1,11 +1,8 @@
 package cs3500.pa04;
 
 import static cs3500.pa04.Driver.main;
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.lang.reflect.Array;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -18,8 +15,18 @@ class DriverTest {
    */
   @Test
   public void testMain() {
-    String[] args = {"1", "2", "3"};
+    String[] args = {"hi", "hi"};
     assertThrows(IllegalArgumentException.class,
+        () -> main(args));
+  }
+
+  /**
+   * Test when connecting to the server fails.
+   */
+  @Test
+  public void testServerFail() {
+    String[] args = {"hi", "2"};
+    assertThrows(RuntimeException.class,
         () -> main(args));
   }
 }

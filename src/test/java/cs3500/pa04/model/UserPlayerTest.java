@@ -49,9 +49,9 @@ class UserPlayerTest {
   @Test
   public void testSetup() {
     List<Ship> ships = userplayer.setup(8, 8, map);
-    assertEquals(3, ships.get(0).getCoords().get(2).getX());
+    assertEquals(4, ships.get(0).getCoords().get(2).getX());
     assertEquals(1, ships.get(1).getCoords().get(1).getX());
-    assertEquals(2, ships.get(2).getCoords().get(0).getX());
+    assertEquals(3, ships.get(2).getCoords().get(0).getX());
   }
 
   /**
