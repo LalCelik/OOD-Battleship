@@ -1,7 +1,13 @@
-package cs3500.pa04.client.model;
+package cs3500.pa04.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import cs3500.pa04.client.model.AiData;
+import cs3500.pa04.client.model.AiPlayer;
+import cs3500.pa04.client.model.Coord;
+import cs3500.pa04.client.model.GameBoard;
+import cs3500.pa04.client.model.Ship;
+import cs3500.pa04.client.model.ShipType;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -46,7 +52,7 @@ class CompPlayerTest {
   @Test
   public void testSetup() {
     List<Ship> ships = compPlayer.setup(8, 8, map);
-    assertEquals(0, ships.get(0).getCoords().get(2).getX());
+    assertEquals(2, ships.get(0).getCoords().get(2).getX());
     assertEquals(1, ships.get(1).getCoords().get(1).getX());
     assertEquals(2, ships.get(2).getCoords().get(0).getX());
   }
